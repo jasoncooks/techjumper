@@ -48,11 +48,11 @@ export function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-          className="mt-12 flex flex-col md:flex-row md:items-end justify-between gap-8 max-w-4xl"
+          className="mt-12"
         >
-          <
-            href="#thesis"
-            className="group flex h-16 w-16 items-center justify-center rounded-full border border-border bg-card transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground outline-none shrink-0"
+          <a
+            href="#portfolio"
+            className="group flex h-16 w-16 items-center justify-center rounded-full border border-border bg-card transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground outline-none"
           >
             <ArrowDownRight className="h-6 w-6 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
           </a>
