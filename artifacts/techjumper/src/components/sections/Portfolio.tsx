@@ -3,32 +3,18 @@ import { ArrowUpRight } from 'lucide-react';
 
 const companies = [
   {
-    name: 'YieldOps',
-    category: 'FinOps for SaaS',
-    description: 'Automated revenue recognition and financial operations for subscription businesses. Replaces messy spreadsheets with precision tooling.',
-    url: '#',
-    status: 'Acquired',
-  },
-  {
-    name: 'ShipFlow',
-    category: 'Logistics Automation',
-    description: 'API-first fulfillment orchestration. Connects niche e-commerce platforms to regional 3PLs with zero custom integration code.',
+    name: 'Starter',
+    category: 'Social Networking',
+    description: 'A social network for golfers to manage tee times, find playing partners, and organize rounds.',
     url: '#',
     status: 'Active',
   },
   {
-    name: 'Metrician',
-    category: 'Data Observability',
-    description: 'Anomaly detection for data pipelines. Alerts data teams before broken pipelines cause downstream executive dashboard failures.',
+    name: 'Boston Golf School',
+    category: 'Golf Education',
+    description: 'A platform for developing beginner golfers through structured lessons, progress tracking, and community support.',
     url: '#',
     status: 'Active',
-  },
-  {
-    name: 'Draftboard',
-    category: 'Async Communication',
-    description: 'Deep-work first communication for remote engineering teams. Replaces synchronous chat with structured, documented decisions.',
-    url: '#',
-    status: 'Incubating',
   },
 ];
 
