@@ -4,8 +4,8 @@ import { ArrowUpRight } from 'lucide-react';
 const companies = [
   {
     name: 'Starter',
-    category: 'Social Networking',
-    description: 'A social network for golfers to manage tee times, find playing partners, and organize rounds.',
+    category: 'Social & Fintech',
+    description: 'An app for managing tee times.',
     url: '#',
     status: 'Active',
   },
