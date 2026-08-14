@@ -5,7 +5,7 @@ const companies = [
   {
     name: 'Starter',
     category: 'Social & Fintech',
-    description: 'An app for managing tee times.',
+    description: 'An app for managing tee times across your network — participation, payment splitting, and more.',
     url: '#',
     status: 'Active',
   },
