@@ -50,11 +50,7 @@ export function Hero() {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
           className="mt-12 flex flex-col md:flex-row md:items-end justify-between gap-8 max-w-4xl"
         >
-          <p className="max-w-xl text-lg md:text-2xl font-light text-foreground/80 leading-relaxed">
-            TechJumper is a lean, founder-led holding company. We assemble, scale, and hold highly profitable B2B software companies for the long term. No VC. No hype. Just conviction.
-          </p>
-
-          <a
+          <
             href="#thesis"
             className="group flex h-16 w-16 items-center justify-center rounded-full border border-border bg-card transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground outline-none shrink-0"
           >
