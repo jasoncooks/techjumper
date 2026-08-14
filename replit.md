@@ -1,6 +1,6 @@
-# [Project name]
+# TechJumper
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A single-page website for TechJumper, a holding company for bootstrapped tech startups.
 
 ## Run & Operate
 
