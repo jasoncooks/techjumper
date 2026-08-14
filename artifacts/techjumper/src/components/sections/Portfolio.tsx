@@ -10,7 +10,7 @@ const companies = [
     status: 'Active',
   },
   {
-    name: 'Boston Golf School',
+    name: 'Total Golf School',
     category: 'Golf Education',
     description: 'A platform for developing beginner golfers through structured lessons, progress tracking, and community support.',
     url: '#',
