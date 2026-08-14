@@ -23,7 +23,7 @@ export function Contact() {
             <div className="mt-16 space-y-6">
               <div>
                 <div className="text-xs font-medium tracking-widest text-muted-foreground uppercase mb-2">Location</div>
-                <div className="text-lg">Austin, TX &middot; Fully Remote</div>
+                <div className="text-lg">Boston, MA &middot; Fully Remote</div>
               </div>
               <div>
                 <div className="text-xs font-medium tracking-widest text-muted-foreground uppercase mb-2">Inquiries</div>
