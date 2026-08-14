@@ -40,8 +40,8 @@ export function Hero() {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
           className="text-[4rem] leading-[0.9] font-serif md:text-[8rem] lg:text-[10rem] tracking-tighter"
         >
-          We build.<br />
-          <span className="text-muted-foreground">We own.</span>
+          Bootstrapped Products<br />
+          <span className="text-muted-foreground">for Simple Problems.</span>
         </motion.h1>
 
         <motion.div
