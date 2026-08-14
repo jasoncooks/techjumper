@@ -17,9 +17,7 @@ export function Navbar() {
       </Link>
 
       <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
-        <a href="#thesis" className="hover:opacity-70 transition-opacity outline-none">Thesis</a>
         <a href="#portfolio" className="hover:opacity-70 transition-opacity outline-none">Portfolio</a>
-        <a href="#principles" className="hover:opacity-70 transition-opacity outline-none">Principles</a>
         <a href="#connect" className="hover:opacity-70 transition-opacity outline-none">Connect</a>
       </nav>
 

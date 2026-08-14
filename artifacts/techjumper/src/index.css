@@ -60,34 +60,34 @@
   --elevate-1: rgba(0, 0, 0, 0.03);
   --elevate-2: rgba(0, 0, 0, 0.08);
 
-  --background: 45 20% 96%; /* Bone white */
-  --foreground: 220 20% 10%; /* Deep charcoal */
-  --border: 45 10% 85%;
+  --background: 0 0% 99%; /* Clean white */
+  --foreground: 150 55% 8%; /* Deep forest green */
+  --border: 145 18% 86%;
   --card: 0 0% 100%;
-  --card-foreground: 220 20% 10%;
-  --card-border: 45 10% 85%;
+  --card-foreground: 150 55% 8%;
+  --card-border: 145 18% 86%;
   
   --popover: 0 0% 100%;
-  --popover-foreground: 220 20% 10%;
-  --popover-border: 45 10% 85%;
+  --popover-foreground: 150 55% 8%;
+  --popover-border: 145 18% 86%;
 
-  --primary: 224 85% 45%; /* Cobalt Blue */
+  --primary: 145 52% 28%; /* Forest green */
   --primary-foreground: 0 0% 100%;
   
-  --secondary: 45 10% 85%;
-  --secondary-foreground: 220 20% 10%;
+  --secondary: 145 12% 90%;
+  --secondary-foreground: 150 55% 8%;
   
-  --muted: 45 10% 90%;
-  --muted-foreground: 220 10% 40%;
+  --muted: 145 10% 94%;
+  --muted-foreground: 145 22% 38%;
   
-  --accent: 224 85% 45%; 
+  --accent: 145 52% 28%; 
   --accent-foreground: 0 0% 100%;
   
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 45 10% 85%;
-  --ring: 224 85% 45%;
+  --input: 145 18% 86%;
+  --ring: 145 52% 28%;
 
   --app-font-sans: 'Satoshi', sans-serif;
   --app-font-serif: 'Cabinet Grotesk', sans-serif;
@@ -102,35 +102,35 @@
   --elevate-1: rgba(255, 255, 255, 0.04);
   --elevate-2: rgba(255, 255, 255, 0.09);
 
-  --background: 220 20% 10%;
-  --foreground: 45 20% 96%;
-  --border: 220 10% 25%;
+  --background: 150 55% 6%;
+  --foreground: 0 0% 97%;
+  --border: 145 20% 18%;
   
-  --card: 220 20% 12%;
-  --card-foreground: 45 20% 96%;
-  --card-border: 220 10% 25%;
+  --card: 150 50% 8%;
+  --card-foreground: 0 0% 97%;
+  --card-border: 145 20% 18%;
 
-  --popover: 220 20% 12%;
-  --popover-foreground: 45 20% 96%;
-  --popover-border: 220 10% 25%;
+  --popover: 150 50% 8%;
+  --popover-foreground: 0 0% 97%;
+  --popover-border: 145 20% 18%;
 
-  --primary: 224 85% 65%;
-  --primary-foreground: 0 0% 10%;
+  --primary: 145 52% 45%;
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: 220 10% 20%;
-  --secondary-foreground: 45 20% 96%;
+  --secondary: 145 15% 15%;
+  --secondary-foreground: 0 0% 97%;
 
-  --muted: 220 10% 20%;
-  --muted-foreground: 220 10% 60%;
+  --muted: 145 15% 14%;
+  --muted-foreground: 145 15% 55%;
 
-  --accent: 224 85% 65%;
-  --accent-foreground: 0 0% 10%;
+  --accent: 145 52% 45%;
+  --accent-foreground: 0 0% 100%;
 
   --destructive: 0 84% 60%;
-  --destructive-foreground: 45 20% 96%;
+  --destructive-foreground: 0 0% 97%;
 
-  --input: 220 10% 25%;
-  --ring: 224 85% 65%;
+  --input: 145 20% 18%;
+  --ring: 145 52% 45%;
 }
 
 @layer base {
