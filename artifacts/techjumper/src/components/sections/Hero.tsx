@@ -50,7 +50,7 @@ export function Hero() {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
           className="mt-12"
         >
-          <p className="text-lg text-muted-foreground max-w-2xl">
+          <p className="text-lg text-muted-foreground max-w-2xl mb-10">
             We work with niche businesses on the specific problems that slow them down. You get the outcome you need, without the busywork.
           </p>
           <a
