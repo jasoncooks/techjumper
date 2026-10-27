@@ -4,15 +4,15 @@ import { ArrowUpRight } from 'lucide-react';
 const companies = [
   {
     name: 'Starter',
-    category: 'Social & Fintech',
-    description: 'An app for managing tee times across your network — participation, payment splitting, and more.',
+    category: 'Golf Events',
+    description: 'Golf outings and charity tournaments, handled for golf courses and event organizers — from outing requests and registrations to foursomes, sponsorships, and payments.',
     url: '#',
     status: 'Active',
   },
   {
     name: 'Total Golf School',
     category: 'Education',
-    description: 'A platform for developing beginner golfers through structured lessons, progress tracking, and community support.',
+    description: 'Helping beginner golfers build confidence on the course through structured lessons, clear progress, and a supportive community.',
     url: '#',
     status: 'Active',
   },
@@ -30,7 +30,7 @@ export function Portfolio() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-4xl md:text-5xl font-serif tracking-tight text-foreground mb-4">Portfolio</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl">B2B software businesses held to a higher standard of profitability.</p>
+            <p className="text-lg text-muted-foreground max-w-2xl">Each business we run solves one specific problem for one specific industry, in the language that industry already speaks.</p>
           </motion.div>
         </div>
 

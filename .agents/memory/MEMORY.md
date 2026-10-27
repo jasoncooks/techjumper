@@ -1,0 +1,1 @@
+- [Positioning and copy rules](positioning.md) — outcome-led copy for niche businesses; preserve existing branding during copy-only work.

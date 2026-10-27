@@ -40,8 +40,8 @@ export function Hero() {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
           className="text-[4rem] leading-[0.9] font-serif md:text-[8rem] lg:text-[10rem] tracking-tighter"
         >
-          Modern Tech Stacks<br />
-          <span className="text-muted-foreground">Built for GTM Success.</span>
+          Your busywork.<br />
+          <span className="text-muted-foreground">Handled.</span>
         </motion.h1>
 
         <motion.div
@@ -50,6 +50,9 @@ export function Hero() {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
           className="mt-12"
         >
+          <p className="text-lg text-muted-foreground max-w-2xl">
+            We work with niche businesses on the specific problems that slow them down. You get the outcome you need, without the busywork.
+          </p>
           <a
             href="#portfolio"
             className="group flex h-16 w-16 items-center justify-center rounded-full border border-border bg-card transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground outline-none"

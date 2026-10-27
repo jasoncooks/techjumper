@@ -14,10 +14,10 @@ export function Contact() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-[3rem] md:text-[5rem] font-serif leading-[0.95] tracking-tighter mb-8">
-              Let's build<br />something real.
+              What's eating<br />your week?
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed max-w-md">
-              Whether you're a founder looking for a home for your product, or an operator wanting to join the portfolio. We're always listening.
+              Own or run a niche business? Tell us about the one thing that keeps eating your week or falling through the cracks. Let's get it off your plate so you can spend more time on the parts of the business you care about.
             </p>
 
             <div className="mt-16 space-y-6">
@@ -66,7 +66,7 @@ export function Contact() {
                   id="message" 
                   rows={4}
                   className="bg-transparent border-b border-border py-3 focus:outline-none focus:border-primary transition-colors text-lg resize-none"
-                  placeholder="Tell us about your business..."
+                  placeholder="What's the one thing that keeps eating your week?"
                 />
               </div>
 
