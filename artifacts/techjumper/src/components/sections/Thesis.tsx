@@ -24,8 +24,8 @@ export function Thesis() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="mt-12 hidden md:block"
             >
-              <div className="text-xs font-mono tracking-widest text-muted-foreground uppercase mb-2">Since</div>
-              <div className="text-3xl font-serif">2021</div>
+              <div className="text-xs font-mono tracking-widest text-muted-foreground uppercase mb-2">Our focus</div>
+              <div className="text-3xl font-serif">Outcomes</div>
             </motion.div>
           </div>
 
@@ -37,7 +37,7 @@ export function Thesis() {
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
               className="text-2xl md:text-4xl font-light leading-snug"
             >
-              The venture capital model is broken for 99% of software businesses. We believe the future belongs to lean teams building capital-efficient, highly profitable niche products.
+              Specialized industries deserve operations built around their exact systems, terminology, and day-to-day work.
             </motion.div>
 
             <motion.div 
@@ -48,10 +48,10 @@ export function Thesis() {
               className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-lg text-muted-foreground/80 leading-relaxed"
             >
               <p>
-                We don't chase unicorns. We build workhorses. Our portfolio companies focus on solving boring, painful problems for serious businesses. We prioritize time-to-value, cash flow, and absolute operational efficiency over top-line vanity metrics.
+                We focus on the specific workflows that slow a business down, with success measured in hours back, faster turnaround, and revenue captured.
               </p>
               <p>
-                By sharing infrastructure, go-to-market playbooks, and engineering resources across our portfolio, we dramatically lower the cost of maintaining and scaling B2B SaaS applications.
+                From outing requests and registrations to drawing sets and submittals, we speak the language of your business and work with the software you already run.
               </p>
             </motion.div>
           </div>
