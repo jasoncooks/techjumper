@@ -3,11 +3,11 @@ name: Positioning and copy rules
 description: User-defined positioning and language restrictions for TechJumper.
 ---
 
-TechJumper builds precision, niche digital operations for specialized industries, configured to plug into the exact software each industry already runs on. Sell purely on measurable outcomes using the terminology those businesses already use, and be intentionally vague about the underlying technology. The brand should feel cool, techy, and forward-thinking.
+TechJumper designs and builds custom-tailored systems around how specialized businesses run, plugging into the software they already use and measured in real outcomes. Sell purely on measurable outcomes using the terminology those businesses already use. The brand should feel cool, techy, and forward-thinking.
 
 **Why:** The user explicitly defined this positioning.
 
-**How to apply:** Use familiar industry terms and outcomes such as faster turnaround, fewer dropped balls, more revenue, and taking busywork off their plate. Never mention AI, artificial intelligence, Claude, LLMs, machine learning, models, agents, bots, GPT, neural, or related technology in site copy, comments, or metadata. Never imply replacing staff or reducing headcount. Do not mention Replit. Never invent statistics, client names, logos, testimonials, or case-study numbers; show metrics only as what is measured or committed to, without fabricated figures.
+**How to apply:** Use familiar industry terms and outcomes such as faster turnaround, fewer dropped balls, more revenue, and taking busywork off their plate. Keep technology jargon out of public copy and metadata, except the explicitly permitted single “Under the hood” technical section. Never imply replacing staff or reducing headcount. Do not mention Replit. Never invent statistics, client names, logos, testimonials, or case-study numbers; show metrics only as what is measured or committed to, without fabricated figures.
 
 Keep the existing branding and visual look exactly the same, especially the green color scheme and overall design, during copy-only rewrites.
 
