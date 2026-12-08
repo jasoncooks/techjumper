@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Hero } from '@/components/sections/Hero';
+import { GetStarted } from '@/components/sections/GetStarted';
+import { TechJumperHero } from '@/components/sections/TechJumperHero';
 
 export default function Home() {
   const [selectedIds, setSelectedIds] = useState<string[]>(['save-hours']);
@@ -12,15 +13,9 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-background selection:bg-primary/20 selection:text-primary">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-      >
-        Skip to content
-      </a>
-
       <main id="main-content">
-        <Hero selectedIds={selectedIds} onToggleId={handleToggleId} />
+        <TechJumperHero />
+        <GetStarted selectedIds={selectedIds} onToggleId={handleToggleId} />
       </main>
     </div>
   );
