@@ -5,7 +5,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
-html { scroll-behavior: smooth }
+html {
+  scroll-behavior: smooth;
+}
 
 @theme inline {
   --color-background: hsl(var(--background));
@@ -33,6 +35,9 @@ html { scroll-behavior: smooth }
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-muted-border: var(--muted-border);
+
+  --color-warm: hsl(var(--warm));
+  --color-warm-foreground: hsl(var(--warm-foreground));
 
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
@@ -81,6 +86,9 @@ html { scroll-behavior: smooth }
   
   --muted: 42 20% 94%;
   --muted-foreground: 148 16% 38%;
+
+  --warm: 35 92% 64%; /* Soft marigold, used sparingly for warmth */
+  --warm-foreground: 30 65% 18%;
   
   --accent: 145 52% 28%; 
   --accent-foreground: 0 0% 100%;
@@ -124,6 +132,9 @@ html { scroll-behavior: smooth }
 
   --muted: 145 15% 14%;
   --muted-foreground: 145 15% 55%;
+
+  --warm: 35 82% 58%;
+  --warm-foreground: 30 65% 12%;
 
   --accent: 145 52% 45%;
   --accent-foreground: 0 0% 100%;
