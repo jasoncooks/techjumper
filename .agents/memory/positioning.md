@@ -1,16 +1,10 @@
 ---
 name: Positioning and copy rules
-description: User-defined positioning and language restrictions for TechJumper.
+description: User-defined positioning, offering, and language restrictions for TechJumper.
 ---
 
-TechJumper designs and builds custom-tailored systems around how specialized businesses run, plugging into the software they already use and measured in real outcomes. Sell purely on measurable outcomes using the terminology those businesses already use. The brand should feel cool, techy, and forward-thinking.
+TechJumper scans a business's digital footprint and generates ROI-ranked improvement proposals written in the client's own language, with a typical 3–8x projected ROI and 15-minute turnaround. Keep the site as a single-scroll page with no tabs or multi-section navigation and a single primary CTA ("Get ROI Proposals" with a company URL form).
 
-**Why:** The user explicitly defined this positioning.
+**Why:** The user explicitly redefined the site to be simpler, clearer, and higher-converting around the digital footprint scan and ROI-ranked proposals offering.
 
-**How to apply:** Use familiar industry terms and outcomes such as faster turnaround, fewer dropped balls, more revenue, and taking busywork off their plate. Keep technology jargon out of public copy and metadata, except the explicitly permitted single “Under the hood” technical section. Never imply replacing staff or reducing headcount. Do not mention Replit. Never invent statistics, client names, logos, testimonials, or case-study numbers; show metrics only as what is measured or committed to, without fabricated figures.
-
-Keep the existing branding and visual look exactly the same, especially the green color scheme and overall design, during copy-only rewrites.
-
-**Why:** The user explicitly required preserving the existing visual identity.
-
-**How to apply:** Change text only; preserve components, sections, footer structure, classes, fonts, spacing, layout, and animations. A requested hero subhead may reuse existing muted text styling.
+**How to apply:** Use plain business outcomes and the client's own terminology. Keep all AI and technical buzzwords out of public copy and metadata. Never imply replacing staff or reducing headcount. Do not mention Replit. Never invent client names, logos, or testimonials; label any sample ROI breakdown as illustrative. Preserve the existing green-and-white visual theme tokens.
