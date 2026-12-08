@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "TechJumper"
+description = "A single-page website for TechJumper, a holding company that owns a portfolio of bootstrapped tech startups. The site communicates the company's identity, portfolio philosophy, and core principles around product market fit, time to value, and bootstrapped growth."
+version = "1.0.0"
+id = "artifacts/techjumper"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21882
+
+[services.development]
+run = "pnpm --filter @workspace/techjumper run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/techjumper", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/techjumper/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21882"
+BASE_PATH = "/"
