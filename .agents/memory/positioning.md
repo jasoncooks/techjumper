@@ -1,10 +1,10 @@
 ---
 name: Positioning and copy rules
-description: User-defined positioning, offering, and language restrictions for TechJumper.
+description: User-defined positioning, offering, and visual direction for TechJumper.
 ---
 
-TechJumper scans a business's digital footprint and generates ROI-ranked improvement proposals written in the client's own language, with a typical 3–8x projected ROI and 15-minute turnaround. Keep the site as a single-scroll page with no tabs or multi-section navigation and a single primary CTA ("Get ROI Proposals" with a company URL form).
+TechJumper is a friendly, non-intimidating, all-vertical services firm positioned around "Business Outcomes in a Box." The single-scroll landing page leads with an interactive outcome-selector CTA in the hero, followed by what TechJumper can do, both tech stacks (700+ tools in our stack, 150+ tools in their stack), and a 3-step How It Works section with a free discovery call and 100% money-back guarantee.
 
-**Why:** The user explicitly redefined the site to be simpler, clearer, and higher-converting around the digital footprint scan and ROI-ranked proposals offering.
+**Why:** The user explicitly redesigned the site to feel warm, approachable, and open to any industry or use case without intimidating AI aesthetics or jargon.
 
-**How to apply:** Use plain business outcomes and the client's own terminology. Keep all AI and technical buzzwords out of public copy and metadata. Never imply replacing staff or reducing headcount. Do not mention Replit. Never invent client names, logos, or testimonials; label any sample ROI breakdown as illustrative. Preserve the existing green-and-white visual theme tokens.
+**How to apply:** Keep the aesthetic warm, simple, and human (warm ivory background with TechJumper forest-green primary, modern 21st.dev / shadcn-style cards). Avoid heavy AI jargon, dark cyber aesthetics, or language about replacing staff. Do not mention Replit. Never invent client names, logos, or testimonials.
