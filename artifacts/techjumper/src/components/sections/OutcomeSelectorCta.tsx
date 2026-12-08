@@ -220,7 +220,7 @@ export function OutcomeSelectorCta({ selectedIds, onToggleId }: OutcomeSelectorC
                   What do you want to work on first?
                 </h2>
                 <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                  Pick one or more goals—we&apos;ll tailor your free discovery call around them.
+                  Pick one or more goals, we&apos;ll tailor your free discovery call around them.
                 </p>
               </div>
 

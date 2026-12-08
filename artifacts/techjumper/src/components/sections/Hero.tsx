@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Check, ShieldCheck, Sparkles } from 'lucide-react';
+import { Check, ShieldCheck } from 'lucide-react';
 import { OutcomeSelectorCta } from '@/components/sections/OutcomeSelectorCta';
 
 interface HeroProps {
@@ -27,16 +27,6 @@ export function Hero({ selectedIds, onToggleId }: HeroProps) {
       />
 
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
-        <motion.span
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-foreground shadow-2xs"
-        >
-          <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
-          Any industry · Any use case · One friendly partner
-        </motion.span>
-
         <motion.h1
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -45,17 +35,6 @@ export function Hero({ selectedIds, onToggleId }: HeroProps) {
         >
           Inference for <span className="chrome-text">half</span> the cost of software and 20% of AI tools
         </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.12 }}
-          className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl"
-        >
-          Friendly AI services for any industry and any workflow. We take the repetitive work off
-          your team&apos;s plate and turn it into reliable systems that run quietly in the
-          background—no jargon, no big IT project, just more time back.
-        </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
