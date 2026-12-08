@@ -2,19 +2,20 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Check, ShieldCheck } from 'lucide-react';
 import { OutcomeSelectorCta } from '@/components/sections/OutcomeSelectorCta';
 
-interface HeroProps {
+interface GetStartedProps {
   selectedIds: string[];
   onToggleId: (id: string) => void;
 }
 
-export function Hero({ selectedIds, onToggleId }: HeroProps) {
+export function GetStarted({ selectedIds, onToggleId }: GetStartedProps) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <section
-      id="top"
-      aria-label="Hero"
-      className="relative overflow-hidden metal-hero px-5 pt-10 pb-16 text-center sm:px-6 sm:pt-16 sm:pb-24"
+      id="get-started"
+      tabIndex={-1}
+      aria-label="Get started"
+      className="relative overflow-hidden metal-hero px-5 py-16 text-center outline-none sm:px-6 sm:py-24"
     >
       {/* Cool chrome-emerald bloom with a steel counter-light. */}
       <div
@@ -27,28 +28,15 @@ export function Hero({ selectedIds, onToggleId }: HeroProps) {
       />
 
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
-        <motion.h1
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.05 }}
-          className="text-balance font-serif text-4xl font-bold tracking-tight text-foreground sm:text-6xl md:text-[4.5rem] md:leading-[1.04]"
-        >
-          Delivered Outcomes, <span className="chrome-text">50%</span> cheaper than frontier AI and 100% cheaper than software subscriptions
-        </motion.h1>
-
         <motion.div
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.18 }}
-          className="mt-9 flex w-full flex-col items-center"
+          className="flex w-full flex-col items-center"
         >
           <OutcomeSelectorCta selectedIds={selectedIds} onToggleId={onToggleId} />
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="size-3.5 text-primary" aria-hidden="true" />
-              Works for any industry
-            </span>
             <span className="inline-flex items-center gap-1.5">
               <Check className="size-3.5 text-primary" aria-hidden="true" />
               Free discovery call
