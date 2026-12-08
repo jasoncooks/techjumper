@@ -43,7 +43,7 @@ export function Hero({ selectedIds, onToggleId }: HeroProps) {
           transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.05 }}
           className="text-balance font-serif text-4xl font-bold tracking-tight text-foreground sm:text-6xl md:text-[4.5rem] md:leading-[1.04]"
         >
-          Inference for <span className="chrome-text">half</span> the cost of software.
+          Inference for <span className="chrome-text">half</span> the cost of software and 20% of AI tools
         </motion.h1>
 
         <motion.p
