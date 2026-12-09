@@ -5,7 +5,6 @@ import { useLayoutEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import {
   AppWindow,
-  ArrowDown,
   ArrowRight,
   Briefcase,
   CalendarCheck,
@@ -33,6 +32,7 @@ export interface GlowBridgeProps {
 
 interface IconItem {
   label: string;
+  shortLabel?: string;
   icon: LucideIcon;
 }
 
@@ -54,11 +54,18 @@ const AGENTS: IconItem[] = [
   { label: "Follow-up", icon: MessageSquare },
   { label: "Qualify", icon: Filter },
   { label: "Booking", icon: CalendarCheck },
-  { label: "Estimate recovery", icon: RefreshCw },
+  { label: "Estimate recovery", shortLabel: "Recovery", icon: RefreshCw },
 ];
 
 const ROUTE_PATH = "M 236 214 C 340 214, 370 74, 500 74 S 660 214, 764 214";
 const ROUTE_VIEW_BOX = { width: 1000, height: 384 };
+
+// Mobile and tablet: crop the empty side margins of the route so the arch fills the phone width.
+const MOBILE_VIEW_BOX = { x: 210, width: 580, height: 384 };
+const MOBILE_VIEWBOX_ATTR = `${MOBILE_VIEW_BOX.x} 0 ${MOBILE_VIEW_BOX.width} ${MOBILE_VIEW_BOX.height}`;
+// The Get Started button sits below the stage, in normal flow, centered under the arch.
+// LightRunner only knows a viewBox width and height, so the mobile route is the desktop route shifted left by 210.
+const MOBILE_RUNNER_PATH = "M 26 214 C 130 214, 160 74, 290 74 S 450 214, 554 214";
 const BULB_FRACTIONS = [0, 0.12, 0.31, 0.5, 0.69, 0.88, 1];
 const AGENT_FRACTIONS = [0.12, 0.31, 0.5, 0.69, 0.88];
 
@@ -73,12 +80,52 @@ const FALLBACK_BULB_POINTS = [
   { x: 764, y: 214 },
 ];
 
-const VERTICAL_PATH = "M 28 22 L 28 198";
-const VERTICAL_VIEW_BOX = { width: 56, height: 220 };
+const CARD_WIDTH = "68%";
+const ARCH_START_X = "4.5%";
+const ARCH_END_X = "95.5%";
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces                                                       */
 /* ------------------------------------------------------------------ */
+
+/** Measures the bulbs along the route once, so both scenes share the same points. */
+function useBulbPoints() {
+  const [bulbPoints, setBulbPoints] = useState(FALLBACK_BULB_POINTS);
+
+  useLayoutEffect(() => {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", ROUTE_PATH);
+    svg.appendChild(path);
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.position = "absolute";
+    svg.style.width = "0";
+    svg.style.height = "0";
+    svg.style.overflow = "hidden";
+    svg.style.opacity = "0";
+    svg.style.pointerEvents = "none";
+    document.body.appendChild(svg);
+
+    try {
+      const total = path.getTotalLength();
+      if (total > 0) {
+        setBulbPoints(
+          BULB_FRACTIONS.map((fraction) => {
+            const point = path.getPointAtLength(total * fraction);
+            return { x: point.x, y: point.y };
+          })
+        );
+      }
+    } catch {
+      // Keep the hand-sampled fallback when SVG measurement is unavailable.
+    } finally {
+      document.body.removeChild(svg);
+    }
+  }, []);
+
+  return bulbPoints;
+}
 
 function GetStartedButton({
   ctaLabel,
@@ -183,11 +230,21 @@ function AgentBadge({
   left,
   top,
   align = "center",
+  placement = "below",
+  tileClassName,
+  iconClassName,
+  labelClassName,
+  shortOnMobile,
 }: {
   item: IconItem;
   left: string;
   top: string;
   align?: "left" | "center" | "right";
+  placement?: "above" | "below";
+  tileClassName?: string;
+  iconClassName?: string;
+  labelClassName?: string;
+  shortOnMobile?: boolean;
 }) {
   const Icon = item.icon;
   return (
@@ -195,28 +252,32 @@ function AgentBadge({
       className="absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
       style={{ left, top }}
     >
-      <span className="grid size-12 shrink-0 place-items-center rounded-2xl border-2 border-primary/40 bg-white text-primary">
-        <Icon className="size-5" strokeWidth={2} aria-hidden="true" />
+      <span
+        className={cn(
+          "grid size-12 shrink-0 place-items-center rounded-2xl border-2 border-primary/40 bg-white text-primary",
+          tileClassName
+        )}
+      >
+        <Icon className={cn("size-5", iconClassName)} strokeWidth={2} aria-hidden="true" />
       </span>
       <span
         className={cn(
-          "absolute top-full mt-1.5 w-max max-w-[96px] text-[11px] font-medium leading-[1.2] text-[#4A4F5A]",
+          "absolute w-max max-w-[96px] text-[11px] font-medium leading-[1.2] text-[#4A4F5A]",
+          placement === "below" ? "top-full mt-1.5" : "bottom-full mb-1.5",
           align === "left" && "left-0 text-left",
           align === "center" && "left-1/2 -translate-x-1/2 text-center",
-          align === "right" && "right-0 text-right"
+          align === "right" && "right-0 text-right",
+          labelClassName
         )}
       >
-        {item.label}
-      </span>
-    </div>
-  );
-}
-
-function DownArrow() {
-  return (
-    <div className="flex justify-center" aria-hidden="true">
-      <span className="grid size-6 place-items-center rounded-full border border-[#E3E1DB] bg-white text-primary">
-        <ArrowDown className="size-3.5" />
+        {shortOnMobile && item.shortLabel ? (
+          <>
+            <span className="md:hidden">{item.shortLabel}</span>
+            <span className="hidden md:inline">{item.label}</span>
+          </>
+        ) : (
+          item.label
+        )}
       </span>
     </div>
   );
@@ -231,46 +292,14 @@ function DesktopScene({
   ctaHref,
   onCtaClick,
   reduced,
+  bulbPoints,
 }: {
   ctaLabel: string;
   ctaHref: string;
   onCtaClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
   reduced: boolean;
+  bulbPoints: Array<{ x: number; y: number }>;
 }) {
-  const [bulbPoints, setBulbPoints] = useState(FALLBACK_BULB_POINTS);
-
-  useLayoutEffect(() => {
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    const path = document.createElementNS(ns, "path");
-    path.setAttribute("d", ROUTE_PATH);
-    svg.appendChild(path);
-    svg.setAttribute("aria-hidden", "true");
-    svg.style.position = "absolute";
-    svg.style.width = "0";
-    svg.style.height = "0";
-    svg.style.overflow = "hidden";
-    svg.style.opacity = "0";
-    svg.style.pointerEvents = "none";
-    document.body.appendChild(svg);
-
-    try {
-      const total = path.getTotalLength();
-      if (total > 0) {
-        setBulbPoints(
-          BULB_FRACTIONS.map((fraction) => {
-            const point = path.getPointAtLength(total * fraction);
-            return { x: point.x, y: point.y };
-          })
-        );
-      }
-    } catch {
-      // Keep the hand-sampled fallback when SVG measurement is unavailable.
-    } finally {
-      document.body.removeChild(svg);
-    }
-  }, []);
-
   return (
     <div className="relative mx-auto aspect-[1000/384] w-full max-w-[1000px] overflow-hidden rounded-[28px] border border-[#E3E1DB] bg-[#F7F7F5]">
       {/* Faint perspective floor grid, fading upward into the scene. */}
@@ -405,111 +434,146 @@ function DesktopScene({
 /* Mobile scene                                                        */
 /* ------------------------------------------------------------------ */
 
+function MobileCard({
+  title,
+  subline,
+  items,
+  side,
+}: {
+  title: string;
+  subline?: string;
+  items: IconItem[];
+  side: "left" | "right";
+}) {
+  return (
+    <div className={cn("flex", side === "right" ? "justify-end" : "justify-start")}>
+      <div
+        className="rounded-2xl border border-[#E3E1DB] bg-white p-3 shadow-[0_1px_2px_rgba(22,24,29,0.05)] md:p-4"
+        style={{ width: CARD_WIDTH }}
+      >
+        <p className="font-serif text-sm font-semibold text-[#22262E] md:text-base">{title}</p>
+        {subline ? <p className="mt-0.5 text-xs leading-4 text-[#757B86]">{subline}</p> : null}
+        <div className={cn("mt-2 grid gap-1.5", items.length === 4 ? "grid-cols-2" : "grid-cols-1")}>
+          {items.map((item) => (
+            <PillRow key={item.label} item={item} className="gap-1.5 px-2.5 py-1.5 text-xs md:px-3 md:py-2 md:text-[13px]" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function MobileScene({
   ctaLabel,
   ctaHref,
   onCtaClick,
   reduced,
+  bulbPoints,
 }: {
   ctaLabel: string;
   ctaHref: string;
   onCtaClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
   reduced: boolean;
+  bulbPoints: Array<{ x: number; y: number }>;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-2.5">
-      {/* Budget spent */}
-      <div className="rounded-2xl border border-[#E3E1DB] bg-white p-3.5">
-        <p className="font-serif text-sm font-semibold text-[#22262E]">Budget spent</p>
-        <div className="mt-2.5 grid grid-cols-2 gap-2">
-          {SPEND.map((item) => (
-            <PillRow key={item.label} item={item} className="py-1.5" />
-          ))}
-        </div>
-      </div>
+    <div className="mx-auto flex w-full max-w-[440px] flex-col md:max-w-[620px]">
+      {/* Budget spent, above the left end of the bridge */}
+      <MobileCard title="Budget spent" items={SPEND} side="left" />
 
-      <DownArrow />
+      {/* Horizontal arched bridge */}
+      <div className="relative aspect-[580/384] w-full">
+        {/* Pale blue piers and bridge span under the light route. */}
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox={MOBILE_VIEWBOX_ATTR}
+          className="pointer-events-none absolute inset-0 z-0 size-full"
+        >
+          <rect x={326} y={164} width={12} height={170} fill="#DCE5FA" />
+          <rect x={662} y={164} width={12} height={170} fill="#DCE5FA" />
+          <path d={ROUTE_PATH} fill="none" stroke="#DCE5FA" strokeWidth={30} strokeLinecap="round" />
+        </svg>
 
-      {/* Agent rail crossing from spend to revenue */}
-      <div className="rounded-2xl border border-[#E3E1DB] bg-[#F7F7F5] p-2.5">
-        <div className="grid grid-cols-[56px_minmax(0,1fr)] gap-3">
-          <div className="relative h-[220px]">
-            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-              <svg
-                aria-hidden="true"
-                focusable="false"
-                viewBox={`0 0 ${VERTICAL_VIEW_BOX.width} ${VERTICAL_VIEW_BOX.height}`}
-                className="absolute inset-0 size-full"
-              >
-                <path
-                  d={VERTICAL_PATH}
-                  fill="none"
-                  stroke="#BCD0F7"
-                  strokeWidth={7}
-                  strokeLinecap="round"
-                />
-              </svg>
-              <LightRunner
-                className="absolute inset-0"
-                path={VERTICAL_PATH}
-                viewBox={VERTICAL_VIEW_BOX}
-                bulbs={[0, 0.25, 0.5, 0.75, 1]}
-                strokeWidth={4}
-                baseOpacity={0.9}
-                baseColor="#BCD0F7"
-                lightColor="#1E4FD6"
-                glowColor="#1E4FD6"
-                bulbColor="#1E4FD6"
-                speed={0.14}
-                runners={2}
-                tailLength={90}
-                glowRadius={8}
-                glowStrength={0.5}
-                playback={!reduced}
+        {/* Static route line, also visible when WebGL is unavailable */}
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox={MOBILE_VIEWBOX_ATTR}
+          className="pointer-events-none absolute inset-0 z-[5] size-full"
+        >
+          <path d={ROUTE_PATH} fill="none" stroke="#BCD0F7" strokeWidth={5} strokeLinecap="round" />
+        </svg>
+
+        {/* Feed lines: budget card down into the left end, right end down into the revenue card */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 z-0 w-[2px] -translate-x-1/2 rounded-full bg-[#BCD0F7]"
+          style={{ left: ARCH_START_X, height: "55.73%" }}
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 z-0 w-[2px] -translate-x-1/2 rounded-full bg-[#BCD0F7]"
+          style={{ left: ARCH_END_X, top: "55.73%" }}
+        />
+
+        {/* Glowing flow path */}
+        <LightRunner
+          className="pointer-events-none absolute inset-0 z-10"
+          path={MOBILE_RUNNER_PATH}
+          viewBox={MOBILE_VIEW_BOX}
+          bulbs={BULB_FRACTIONS}
+          strokeWidth={5}
+          baseOpacity={0.9}
+          baseColor="#BCD0F7"
+          lightColor="#1E4FD6"
+          glowColor="#1E4FD6"
+          bulbColor="#1E4FD6"
+          speed={0.14}
+          runners={2}
+          tailLength={160}
+          glowRadius={10}
+          glowStrength={0.6}
+          playback={!reduced}
+        />
+
+        {/* Agent automation badges sitting on the bulbs */}
+        {AGENTS.map((item, index) => {
+          const bulbIndex = BULB_FRACTIONS.indexOf(AGENT_FRACTIONS[index]);
+          const point = bulbPoints[bulbIndex] ?? FALLBACK_BULB_POINTS[bulbIndex];
+          return (
+            <AgentBadge
+              key={item.label}
+              item={item}
+              left={`${((point.x - MOBILE_VIEW_BOX.x) / MOBILE_VIEW_BOX.width) * 100}%`}
+              top={`${(point.y / MOBILE_VIEW_BOX.height) * 100}%`}
+              align="center"
+              placement="below"
+              tileClassName="size-9 rounded-xl md:size-11 md:rounded-2xl"
+              iconClassName="size-4 md:size-5"
+              labelClassName="md:max-w-[120px] md:text-[12px]"
+              shortOnMobile
+            />
+          );
+        })}
+
+            {/* Call to action under the middle of the bridge */}
+            <div
+              className="absolute z-30 -translate-x-1/2 -translate-y-1/2"
+              style={{ left: "50%", top: "72.4%" }}
+            >
+              <GetStartedButton
+                ctaLabel={ctaLabel}
+                ctaHref={ctaHref}
+                onClick={onCtaClick}
+                testId="button-bridge-get-started-mobile"
+                className="h-11 px-5 text-sm md:h-12 md:px-6"
               />
             </div>
-          </div>
-
-          <div className="flex min-w-0 flex-col">
-            {AGENTS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.label} className="flex h-11 items-center gap-2.5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl border-2 border-primary/40 bg-white text-primary">
-                    <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0 text-[13px] font-medium leading-tight text-[#3B404B]">
-                    {item.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
       </div>
 
-      <DownArrow />
-
-      {/* Revenue claimed */}
-      <div className="rounded-2xl border border-[#E3E1DB] bg-white p-3.5">
-        <p className="font-serif text-sm font-semibold text-[#22262E]">Revenue claimed</p>
-        <p className="mt-0.5 text-xs leading-4 text-[#757B86]">from qualified leads</p>
-        <div className="mt-2.5 flex flex-col gap-2">
-          {REVENUE.map((item) => (
-            <PillRow key={item.label} item={item} className="py-1.5" />
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-1 flex w-full justify-center">
-        <GetStartedButton
-          ctaLabel={ctaLabel}
-          ctaHref={ctaHref}
-          onClick={onCtaClick}
-          testId="button-bridge-get-started-mobile"
-          className="min-h-12 w-full max-w-[320px]"
-        />
-      </div>
+      {/* Revenue claimed, below the right end of the bridge */}
+      <MobileCard title="Revenue claimed" subline="from qualified leads" items={REVENUE} side="right" />
     </div>
   );
 }
@@ -524,6 +588,7 @@ export function GlowBridge({
 }: GlowBridgeProps) {
   const reducedMotion = useReducedMotion();
   const reduced = !!reducedMotion;
+  const bulbPoints = useBulbPoints();
 
   const handleCtaClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (!ctaHref.startsWith("#")) return;
@@ -546,6 +611,7 @@ export function GlowBridge({
           ctaHref={ctaHref}
           onCtaClick={handleCtaClick}
           reduced={reduced}
+          bulbPoints={bulbPoints}
         />
       </div>
 
@@ -555,6 +621,7 @@ export function GlowBridge({
           ctaHref={ctaHref}
           onCtaClick={handleCtaClick}
           reduced={reduced}
+          bulbPoints={bulbPoints}
         />
       </div>
     </div>
