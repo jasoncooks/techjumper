@@ -320,7 +320,7 @@ export const AgentNodeCard = forwardRef<HTMLDivElement, AgentNodeCardProps>(func
             <h3 id={titleId} className="truncate text-sm font-semibold leading-5">
               {title}
             </h3>
-            {subtitle && <p className="mt-0.5 truncate text-xs text-muted-foreground">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 leading-snug text-xs text-muted-foreground">{subtitle}</p>}
           </div>
 
           <span
@@ -434,7 +434,7 @@ export function AgentNodeParam({
       <dt className="shrink-0 text-muted-foreground">{label}</dt>
       <dd
         className={cn(
-          'min-w-0 truncate rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-foreground',
+          'min-w-0 break-words rounded-md bg-muted px-2 py-0.5 text-right text-xs font-medium text-foreground',
           mono && 'font-mono',
         )}
       >
