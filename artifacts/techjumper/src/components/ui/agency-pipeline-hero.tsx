@@ -32,8 +32,13 @@ export interface ComponentProps {
   secondaryCtaLabel?: string;
   /** Where the primary CTA points. Defaults to the booking section. */
   primaryCtaHref?: string;
-  onSecondaryCtaClick?: () => void;
+  /** Where the secondary CTA points. Defaults to the how it works section. */
+  secondaryCtaHref?: string;
   metrics: Metric[];
+  className?: string;
+}
+
+export interface PipelineDemoProps {
   workflowSteps: WorkflowStep[];
   /** Heading of the pipeline card. */
   pipelineTitle?: string;
@@ -170,22 +175,14 @@ function Node({ step, status, reduced }: { step: WorkflowStep; status: NodeStatu
 
 
 /* ------------------------------------------------------------------ */
-/* Component                                                           */
+/* Pipeline demo card                                                  */
 /* ------------------------------------------------------------------ */
 
-export function Component({
-  badge,
-  title,
-  subtitle,
-  primaryCtaLabel,
-  secondaryCtaLabel,
-  primaryCtaHref = "#get-started",
-  onSecondaryCtaClick,
-  metrics,
+export function PipelineDemo({
   workflowSteps,
   pipelineTitle = "Live Agent Pipeline",
   className,
-}: ComponentProps) {
+}: PipelineDemoProps) {
   const reduced = !!useReducedMotion();
   const count = workflowSteps.length;
 
@@ -262,18 +259,123 @@ export function Component({
     setRunState("complete");
   };
 
-  const handleSecondaryClick = () => {
-    onSecondaryCtaClick?.();
-    void simulate();
-  };
+  // Content rises into place on load
+  const rise = reduced
+    ? {}
+    : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] as const } };
+
+  const buttonLabel = runState === "running" ? "Working…" : runState === "complete" ? "Run again" : "Run the example";
+
+  return (
+    <motion.div {...rise} className={cn("w-full", className)}>
+      <div className="rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5">
+        {/* Card header */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+              <Activity className="size-4" aria-hidden="true" />
+            </span>
+            <h2 className="truncate font-serif text-sm font-semibold">{pipelineTitle}</h2>
+          </div>
+
+          <span
+            className={cn(
+              "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium",
+              runState === "running" && "border-amber-500/40 bg-amber-500/10 text-amber-700",
+              runState === "complete" && "border-primary/30 bg-primary/10 text-primary",
+              runState === "idle" && "border-border bg-muted text-muted-foreground"
+            )}
+          >
+            <span className={cn("size-1.5 rounded-full", runState === "running" ? "animate-pulse bg-amber-500" : runState === "complete" ? "bg-primary" : "bg-muted-foreground/60")} />
+            {runState === "running" ? "Working" : runState === "complete" ? "Booked in " + seconds(elapsed) : "Idle"}
+          </span>
+        </div>
+
+        {/* Nodes, connectors and the data packet */}
+        <div className="relative mt-6 flex items-start px-1 pb-1">
+          {workflowSteps.map((step, i) => (
+            <React.Fragment key={step.id}>
+              <Node step={step} status={statuses[i] ?? "pending"} reduced={reduced} />
+              {i < count - 1 && <Connector state={statuses[i + 1] !== "pending" ? "done" : travelling === i ? "travel" : "idle"} reduced={reduced} />}
+            </React.Fragment>
+          ))}
+
+          <motion.span
+            aria-hidden="true"
+            style={{ left: packetLeft }}
+            animate={{ opacity: runState === "running" ? 1 : 0, scale: runState === "running" ? 1 : 0.4 }}
+            transition={{ duration: reduced ? 0 : 0.25 }}
+            className="pointer-events-none absolute top-[28px] -ml-2 size-4 rounded-full bg-primary shadow-[0_0_0_4px_hsl(var(--primary)/0.15)]"
+          />
+        </div>
+
+        {/* Execution log */}
+        <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-muted/50">
+          <div className="flex items-center justify-between border-b border-border px-3 py-2 text-[11px] font-medium text-muted-foreground">
+            <span>Execution log</span>
+            <span className="tabular-nums">{logs.length} events</span>
+          </div>
+
+          <div ref={logBox} role="log" aria-live="polite" aria-label="Execution log" className="h-40 overflow-y-auto px-3 py-2.5 font-mono text-xs leading-5">
+            {logs.length === 0 && <p className="text-muted-foreground">Press “Run the example” to watch one estimate get worked.</p>}
+            <AnimatePresence initial={false}>
+              {logs.map((entry) => (
+                <motion.p
+                  key={entry.id}
+                  initial={reduced ? false : { opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.25 }}
+                  className="flex gap-2"
+                >
+                  <span className="shrink-0 tabular-nums text-muted-foreground">+{seconds(entry.time)}</span>
+                  <span className={cn("shrink-0 font-semibold", entry.step === "system" ? "text-muted-foreground" : "text-primary")}>{entry.step}</span>
+                  <span className="min-w-0 text-foreground/90">{entry.text}</span>
+                </motion.p>
+              ))}
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={simulate}
+          disabled={runState === "running" || count === 0}
+          className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {runState === "complete" ? <RotateCcw className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
+          {buttonLabel}
+        </button>
+      </div>
+
+      <p className="mt-3 text-center text-[11px] text-muted-foreground">Illustrative example. Not a live dashboard.</p>
+    </motion.div>
+  );
+}
+
+
+
+/* ------------------------------------------------------------------ */
+/* Component                                                           */
+/* ------------------------------------------------------------------ */
+
+export function Component({
+  badge,
+  title,
+  subtitle,
+  primaryCtaLabel,
+  secondaryCtaLabel,
+  primaryCtaHref = "#get-started",
+  secondaryCtaHref = "#how-it-works",
+  metrics,
+  className,
+}: ComponentProps) {
+  const reduced = !!useReducedMotion();
 
   // Content rises into place on load
   const rise = (delay: number) =>
     reduced
       ? {}
       : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const } };
-
-  const buttonLabel = runState === "running" ? "Working…" : runState === "complete" ? "Run again" : "Run the example";
 
   return (
     <section className={cn("relative isolate w-full overflow-hidden bg-background font-sans text-foreground", className)}>
@@ -282,138 +384,50 @@ export function Component({
         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_80%_60%_at_60%_30%,black,transparent)]" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
-        {/* ---------------- Left: copy ---------------- */}
-        <div>
-          <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium shadow-sm">
-            <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
-            {badge}
-          </motion.span>
+      <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+        <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium shadow-sm">
+          <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
+          {badge}
+        </motion.span>
 
-          <motion.h1 {...rise(0.08)} className="mt-6 font-serif text-[2.5rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
-            {renderTitle(title)}
-          </motion.h1>
+        <motion.h1 {...rise(0.08)} className="mt-6 font-serif text-[2.5rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
+          {renderTitle(title)}
+        </motion.h1>
 
-          <motion.p {...rise(0.16)} className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
-            {subtitle}
-          </motion.p>
+        <motion.p {...rise(0.16)} className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+          {subtitle}
+        </motion.p>
 
-          <motion.div {...rise(0.24)} className="mt-8 flex flex-wrap items-center gap-3">
+        <motion.div {...rise(0.24)} className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={primaryCtaHref}
+            className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            {primaryCtaLabel}
+            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+          {secondaryCtaLabel && (
             <a
-              href={primaryCtaHref}
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              href={secondaryCtaHref}
+              className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {primaryCtaLabel}
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              {secondaryCtaLabel}
             </a>
-            {secondaryCtaLabel && (
-              <button
-                type="button"
-                onClick={handleSecondaryClick}
-                className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {secondaryCtaLabel}
-              </button>
-            )}
-          </motion.div>
-
-          {/* Key numbers */}
-          <motion.dl {...rise(0.32)} className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card/70 backdrop-blur">
-            {metrics.map((m) => (
-              <div key={m.label} className="px-3 py-4 text-center sm:px-5 sm:text-left">
-                <dt className="sr-only">{m.label}</dt>
-                <dd className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">{m.value}</dd>
-                <p className="mt-1 text-xs leading-4 text-muted-foreground" aria-hidden="true">
-                  {m.label}
-                </p>
-              </div>
-            ))}
-          </motion.dl>
-        </div>
-
-        {/* ---------------- Right: live pipeline ---------------- */}
-        <motion.div {...rise(0.2)}>
-          <div className="rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5">
-            {/* Card header */}
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                  <Activity className="size-4" aria-hidden="true" />
-                </span>
-                <h2 className="truncate font-serif text-sm font-semibold">{pipelineTitle}</h2>
-              </div>
-
-              <span
-                className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium",
-                  runState === "running" && "border-amber-500/40 bg-amber-500/10 text-amber-700",
-                  runState === "complete" && "border-primary/30 bg-primary/10 text-primary",
-                  runState === "idle" && "border-border bg-muted text-muted-foreground"
-                )}
-              >
-                <span className={cn("size-1.5 rounded-full", runState === "running" ? "animate-pulse bg-amber-500" : runState === "complete" ? "bg-primary" : "bg-muted-foreground/60")} />
-                {runState === "running" ? "Working" : runState === "complete" ? "Booked in " + seconds(elapsed) : "Idle"}
-              </span>
-            </div>
-
-            {/* Nodes, connectors and the data packet */}
-            <div className="relative mt-6 flex items-start px-1 pb-1">
-              {workflowSteps.map((step, i) => (
-                <React.Fragment key={step.id}>
-                  <Node step={step} status={statuses[i] ?? "pending"} reduced={reduced} />
-                  {i < count - 1 && <Connector state={statuses[i + 1] !== "pending" ? "done" : travelling === i ? "travel" : "idle"} reduced={reduced} />}
-                </React.Fragment>
-              ))}
-
-              <motion.span
-                aria-hidden="true"
-                style={{ left: packetLeft }}
-                animate={{ opacity: runState === "running" ? 1 : 0, scale: runState === "running" ? 1 : 0.4 }}
-                transition={{ duration: reduced ? 0 : 0.25 }}
-                className="pointer-events-none absolute top-[28px] -ml-2 size-4 rounded-full bg-primary shadow-[0_0_0_4px_hsl(var(--primary)/0.15)]"
-              />
-            </div>
-
-            {/* Execution log */}
-            <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-muted/50">
-              <div className="flex items-center justify-between border-b border-border px-3 py-2 text-[11px] font-medium text-muted-foreground">
-                <span>Execution log</span>
-                <span className="tabular-nums">{logs.length} events</span>
-              </div>
-
-              <div ref={logBox} role="log" aria-live="polite" aria-label="Execution log" className="h-40 overflow-y-auto px-3 py-2.5 font-mono text-xs leading-5">
-                {logs.length === 0 && <p className="text-muted-foreground">Press “Run the example” to watch one estimate get worked.</p>}
-                <AnimatePresence initial={false}>
-                  {logs.map((entry) => (
-                    <motion.p
-                      key={entry.id}
-                      initial={reduced ? false : { opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: reduced ? 0 : 0.25 }}
-                      className="flex gap-2"
-                    >
-                      <span className="shrink-0 tabular-nums text-muted-foreground">+{seconds(entry.time)}</span>
-                      <span className={cn("shrink-0 font-semibold", entry.step === "system" ? "text-muted-foreground" : "text-primary")}>{entry.step}</span>
-                      <span className="min-w-0 text-foreground/90">{entry.text}</span>
-                    </motion.p>
-                  ))}
-                </AnimatePresence>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={simulate}
-              disabled={runState === "running" || count === 0}
-              className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {runState === "complete" ? <RotateCcw className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
-              {buttonLabel}
-            </button>
-          </div>
-
-          <p className="mt-3 text-center text-[11px] text-muted-foreground">Illustrative example. Not a live dashboard.</p>
+          )}
         </motion.div>
+
+        {/* Key numbers */}
+        <motion.dl {...rise(0.32)} className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card/70 backdrop-blur">
+          {metrics.map((m) => (
+            <div key={m.label} className="px-3 py-4 text-center sm:px-5 sm:text-left">
+              <dt className="sr-only">{m.label}</dt>
+              <dd className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">{m.value}</dd>
+              <p className="mt-1 text-xs leading-4 text-muted-foreground" aria-hidden="true">
+                {m.label}
+              </p>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );
