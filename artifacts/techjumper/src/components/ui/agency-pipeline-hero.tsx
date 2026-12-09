@@ -72,7 +72,7 @@ function renderTitle(title: string) {
       part.startsWith("[[") && part.endsWith("]]") ? (
         <span
           key={i}
-          className="bg-gradient-to-r from-[#f4f7fa] via-[hsl(152_72%_60%)] to-[hsl(152_70%_38%)] bg-clip-text text-transparent"
+          className="text-primary"
         >
           {part.slice(2, -2)}
         </span>
@@ -136,7 +136,7 @@ function Node({ step, status, reduced }: { step: WorkflowStep; status: NodeStatu
           className={cn(
             "relative grid size-full place-items-center rounded-2xl border transition-colors duration-300 [&>svg]:size-6",
             status === "pending" && "border-border bg-muted text-muted-foreground",
-            status === "active" && "border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/30",
+            status === "active" && "border-primary bg-primary text-primary-foreground",
             status === "done" && "border-primary/40 bg-primary/10 text-primary"
           )}
         >
@@ -277,11 +277,9 @@ export function Component({
 
   return (
     <section className={cn("relative isolate w-full overflow-hidden bg-background font-sans text-foreground", className)}>
-      {/* Grid and glow */}
+      {/* Quiet grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_80%_60%_at_60%_30%,black,transparent)]" />
-        <div className="absolute -right-24 top-10 size-[28rem] rounded-full bg-primary/15 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 size-80 rounded-full bg-foreground/5 blur-3xl" />
       </div>
 
       <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
@@ -303,7 +301,7 @@ export function Component({
           <motion.div {...rise(0.24)} className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={primaryCtaHref}
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-shadow hover:shadow-xl hover:shadow-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               {primaryCtaLabel}
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -335,7 +333,7 @@ export function Component({
 
         {/* ---------------- Right: live pipeline ---------------- */}
         <motion.div {...rise(0.2)}>
-          <div className="rounded-3xl border border-border bg-card p-4 shadow-[inset_0_1px_0_0_hsl(0_0%_100%/0.06),0_30px_60px_-24px_hsl(240_10%_4%/0.7)] sm:p-5">
+          <div className="rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5">
             {/* Card header */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2">
@@ -348,7 +346,7 @@ export function Component({
               <span
                 className={cn(
                   "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium",
-                  runState === "running" && "border-amber-500/30 bg-amber-500/10 text-amber-400",
+                  runState === "running" && "border-amber-500/40 bg-amber-500/10 text-amber-700",
                   runState === "complete" && "border-primary/30 bg-primary/10 text-primary",
                   runState === "idle" && "border-border bg-muted text-muted-foreground"
                 )}
@@ -372,7 +370,7 @@ export function Component({
                 style={{ left: packetLeft }}
                 animate={{ opacity: runState === "running" ? 1 : 0, scale: runState === "running" ? 1 : 0.4 }}
                 transition={{ duration: reduced ? 0 : 0.25 }}
-                className="pointer-events-none absolute top-[28px] -ml-2 size-4 rounded-full bg-primary shadow-[0_0_0_4px_hsl(var(--primary)/0.2),0_0_18px_hsl(var(--primary)/0.8)]"
+                className="pointer-events-none absolute top-[28px] -ml-2 size-4 rounded-full bg-primary shadow-[0_0_0_4px_hsl(var(--primary)/0.15)]"
               />
             </div>
 
@@ -407,7 +405,7 @@ export function Component({
               type="button"
               onClick={simulate}
               disabled={runState === "running" || count === 0}
-              className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-60"
             >
               {runState === "complete" ? <RotateCcw className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
               {buttonLabel}
