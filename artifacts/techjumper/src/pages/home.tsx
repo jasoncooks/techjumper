@@ -1,8 +1,9 @@
 import { ComparisonSection } from '@/components/sections/ComparisonSection';
 import { GetStarted } from '@/components/sections/GetStarted';
-import { KlyvBeamSection } from '@/components/sections/KlyvBeamSection';
+import { LeadCoverageSection } from '@/components/sections/LeadCoverageSection';
+import { PricingSection } from '@/components/sections/PricingSection';
+import { RoiSection } from '@/components/sections/RoiSection';
 import { TechJumperHero } from '@/components/sections/TechJumperHero';
-import { WorkflowNodeSection } from '@/components/sections/WorkflowNodeSection';
 
 export default function Home() {
   return (
@@ -10,8 +11,9 @@ export default function Home() {
       <main id="main-content">
         <TechJumperHero />
         <ComparisonSection />
-        <KlyvBeamSection />
-        <WorkflowNodeSection />
+        <LeadCoverageSection />
+        <RoiSection />
+        <PricingSection />
         <GetStarted />
       </main>
     </div>

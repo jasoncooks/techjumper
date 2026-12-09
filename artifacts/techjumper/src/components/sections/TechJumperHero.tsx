@@ -41,7 +41,7 @@ export function TechJumperHero() {
       primaryCtaLabel="Book a discovery call"
       primaryCtaHref="#get-started"
       secondaryCtaLabel="See how it works"
-      secondaryCtaHref="#how-it-works"
+      secondaryCtaHref="#lead-coverage"
       metrics={[
         { value: 'Sorted', label: 'every lead that comes in' },
         { value: 'Worked', label: 'followed up without waiting on a desk' },
