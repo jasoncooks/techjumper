@@ -34,7 +34,7 @@ export interface ComponentProps {
   primaryCtaHref?: string;
   /** Where the secondary CTA points. Defaults to the how it works section. */
   secondaryCtaHref?: string;
-  metrics: Metric[];
+  metrics?: Metric[];
   className?: string;
 }
 
@@ -390,15 +390,15 @@ export function Component({
           {badge}
         </motion.span>
 
-        <motion.h1 {...rise(0.08)} className="mt-6 font-serif text-[2.5rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
+        <motion.h1 {...rise(0.08)} className="mt-6 font-serif text-[2.5rem] font-semibold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl">
           {renderTitle(title)}
         </motion.h1>
 
-        <motion.p {...rise(0.16)} className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+        <motion.p {...rise(0.16)} className="mt-8 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
           {subtitle}
         </motion.p>
 
-        <motion.div {...rise(0.24)} className="mt-8 flex flex-wrap items-center gap-3">
+        <motion.div {...rise(0.24)} className="mt-10 flex flex-wrap items-center gap-3">
           <a
             href={primaryCtaHref}
             className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -416,18 +416,20 @@ export function Component({
           )}
         </motion.div>
 
-        {/* Key numbers */}
-        <motion.dl {...rise(0.32)} className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card/70 backdrop-blur">
-          {metrics.map((m) => (
-            <div key={m.label} className="px-3 py-4 text-center sm:px-5 sm:text-left">
-              <dt className="sr-only">{m.label}</dt>
-              <dd className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">{m.value}</dd>
-              <p className="mt-1 text-xs leading-4 text-muted-foreground" aria-hidden="true">
-                {m.label}
-              </p>
-            </div>
-          ))}
-        </motion.dl>
+        {/* Key numbers, shown only when metrics are passed in. */}
+        {metrics && metrics.length > 0 ? (
+          <motion.dl {...rise(0.32)} className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card/70 backdrop-blur">
+            {metrics.map((m) => (
+              <div key={m.label} className="px-3 py-4 text-center sm:px-5 sm:text-left">
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">{m.value}</dd>
+                <p className="mt-1 text-xs leading-4 text-muted-foreground" aria-hidden="true">
+                  {m.label}
+                </p>
+              </div>
+            ))}
+          </motion.dl>
+        ) : null}
       </div>
     </section>
   );

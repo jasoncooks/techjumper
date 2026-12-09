@@ -1,12 +1,23 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Minus } from 'lucide-react';
 
-const oldWayItems = [
-  '$20,000 for marketing software',
-  '$20,000 for a marketing agency',
-  'A full-time employee to answer, follow up, and book',
-  'CRM and lead software subscriptions',
-  'Ad spend just to keep the pipeline full',
+const oldWayGroups = [
+  {
+    title: 'Lead Intake',
+    items: ['$10,000 marketing retainer', 'Webflow subscription'],
+  },
+  {
+    title: 'Lead Management',
+    items: ['$6,400 CRM Subscription', '$2,000 Software'],
+  },
+  {
+    title: 'Lead Follow-Up',
+    items: ['$3,500 follow-up service', '$1,200 outreach software'],
+  },
+  {
+    title: 'Lead Booking',
+    items: ['$4,800 for someone to book appointments', 'Scheduling software subscription'],
+  },
 ];
 
 const newWayItems = [
@@ -48,18 +59,27 @@ export function ComparisonSection() {
             <span className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
               2021
             </span>
-            <ul className="mt-6 space-y-4">
-              {oldWayItems.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
-                    <Minus className="size-3" strokeWidth={2} aria-hidden="true" />
-                  </span>
-                  <span className="text-sm leading-relaxed text-muted-foreground line-through decoration-muted-foreground/40">
-                    {item}
-                  </span>
-                </li>
+            <div className="mt-6 space-y-5">
+              {oldWayGroups.map((group) => (
+                <div key={group.title}>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-foreground">
+                    {group.title}
+                  </h3>
+                  <ul className="mt-2.5 space-y-2.5">
+                    {group.items.map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
+                          <Minus className="size-3" strokeWidth={2} aria-hidden="true" />
+                        </span>
+                        <span className="text-sm leading-relaxed text-muted-foreground line-through decoration-muted-foreground/40">
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </motion.div>
 
           <motion.div
@@ -68,7 +88,7 @@ export function ComparisonSection() {
             className="rounded-2xl border border-primary/30 bg-card p-6 sm:p-8"
           >
             <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-              2026
+              2027
             </span>
             <ul className="mt-6 space-y-4">
               {newWayItems.map((item) => (

@@ -42,11 +42,6 @@ export function TechJumperHero() {
       primaryCtaHref="#get-started"
       secondaryCtaLabel="See how it works"
       secondaryCtaHref="#lead-coverage"
-      metrics={[
-        { value: 'Sorted', label: 'every lead that comes in' },
-        { value: 'Worked', label: 'followed up without waiting on a desk' },
-        { value: 'Covered', label: '100% of the leads on hand' },
-      ]}
     />
   );
 }
