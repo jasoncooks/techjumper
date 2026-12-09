@@ -28,6 +28,19 @@ export interface AnimatedBeamProps {
   beamLength?: number;
   /** Draw the track but hold the pulse still. */
   paused?: boolean;
+  /**
+   * Leave from the bottom edge of `from` and arrive at the top edge of `to`,
+   * with vertical tangents, so the curve drops out of one node and into the
+   * next without running through the labels underneath them.
+   */
+  vertical?: boolean;
+  /**
+   * Leave from the right edge of `from` and arrive at the left edge of `to`,
+   * with horizontal tangents: an S-curve that fans out of one column into the next.
+   */
+  horizontal?: boolean;
+  /** Horizontal curve tightness, as a fraction of the horizontal gap (default 0.5). */
+  bend?: number;
   /** Merged last, so it wins. */
   className?: string;
 }
@@ -73,6 +86,9 @@ export function AnimatedBeam({
   beamColor = '#1E4FD6',
   beamLength = 46,
   paused = false,
+  vertical = false,
+  horizontal = false,
+  bend = 0.5,
   className,
 }: AnimatedBeamProps) {
   const rawId = useId();
@@ -100,7 +116,27 @@ export function AnimatedBeam({
       const controlX = midX + (-dy / span) * curvature;
       const controlY = midY + (dx / span) * curvature;
 
-      const d = `M ${start.x},${start.y} Q ${controlX},${controlY} ${end.x},${end.y}`;
+      let d = `M ${start.x},${start.y} Q ${controlX},${controlY} ${end.x},${end.y}`;
+      if (vertical) {
+        const fromBox = from.getBoundingClientRect();
+        const toBox = to.getBoundingClientRect();
+        start.x = fromBox.left - box.left + fromBox.width / 2;
+        start.y = fromBox.bottom - box.top;
+        end.x = toBox.left - box.left + toBox.width / 2;
+        end.y = toBox.top - box.top;
+        const bend = (end.y - start.y) * 0.5;
+        d = `M ${start.x},${start.y} C ${start.x},${start.y + bend} ${end.x},${end.y - bend} ${end.x},${end.y}`;
+      }
+      if (horizontal) {
+        const fromBox = from.getBoundingClientRect();
+        const toBox = to.getBoundingClientRect();
+        start.x = fromBox.right - box.left;
+        start.y = fromBox.top - box.top + fromBox.height / 2;
+        end.x = toBox.left - box.left;
+        end.y = toBox.top - box.top + toBox.height / 2;
+        const pull = (end.x - start.x) * bend;
+        d = `M ${start.x},${start.y} C ${start.x + pull},${start.y} ${end.x - pull},${end.y} ${end.x},${end.y}`;
+      }
 
       // Quadratic arc length, approximated well enough for a dash pattern.
       const chord = span;
@@ -126,7 +162,7 @@ export function AnimatedBeam({
       observer.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [containerRef, fromRef, toRef, curvature]);
+  }, [containerRef, fromRef, toRef, curvature, vertical, horizontal, bend]);
 
   if (!geometry) return null;
 
