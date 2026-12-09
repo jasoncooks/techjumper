@@ -36,7 +36,7 @@ export function TechJumperHero() {
   return (
     <Component
       badge="TechJumper · Leads"
-      title="The window between lead and conversion has never been [[more of an opportunity]]."
+      title="The bridge between lead and conversion has never been [[more of an opportunity]]."
       subtitle="Helping companies get the most out of their leads."
       bridgeCtaLabel="Get Started"
       bridgeCtaHref="#get-started"

@@ -2,7 +2,7 @@ import * as React from "react";
 import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useReducedMotion } from "framer-motion";
 import { Activity, Check, Play, RotateCcw, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BridgeIllustration } from "@/components/ui/bridge-illustration";
+import { GlowBridge } from "@/components/ui/bridge/glow-bridge";
 
 
 
@@ -402,7 +402,7 @@ export function Component({
         </motion.p>
 
         <motion.div {...rise(0.24)} className="mt-12 w-full max-w-[1000px]">
-          <BridgeIllustration ctaLabel={bridgeCtaLabel} ctaHref={bridgeCtaHref} />
+          <GlowBridge ctaLabel={bridgeCtaLabel} ctaHref={bridgeCtaHref} />
         </motion.div>
 
         {/* Key numbers, shown only when metrics are passed in. */}
