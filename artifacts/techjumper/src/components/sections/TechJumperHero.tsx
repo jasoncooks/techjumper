@@ -36,8 +36,8 @@ export function TechJumperHero() {
   return (
     <Component
       badge="TechJumper · Leads"
-      title="The bridge between lead and conversion has never been [[more of an opportunity]]."
-      subtitle="Helping companies get the most out of their leads."
+      title="The bridge between lead and revenue is [[full of opportunity]]."
+      subtitle="Top of Funnel Agents to win more customers."
       bridgeCtaLabel="Get Started"
       bridgeCtaHref="#get-started"
     />
