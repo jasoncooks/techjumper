@@ -39,7 +39,7 @@ function VerticalConnector({ state, animate }: { state: NodeStatus; animate: boo
       width={24}
       height={40}
       viewBox="0 0 24 40"
-      className="mx-auto my-1.5 shrink-0"
+      className="mx-auto my-0.5 h-7 w-auto shrink-0 sm:my-1.5 sm:h-10"
       aria-hidden="true"
     >
       <path

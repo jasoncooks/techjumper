@@ -16,7 +16,7 @@ export function SiteNav() {
         <Link
           href="/"
           aria-label="TechJumper home"
-          className="flex items-center gap-2.5 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="flex min-h-11 items-center gap-2.5 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:min-h-0"
         >
           <span className="h-2.5 w-2.5 rounded-[2px] bg-primary" aria-hidden="true" />
           <span className="font-serif text-base font-bold tracking-tight text-foreground">
@@ -37,7 +37,7 @@ export function SiteNav() {
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:text-sm',
+                  'inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors sm:block sm:min-h-0 sm:px-2.5 sm:py-1.5 sm:text-sm',
                   active
                     ? 'bg-muted text-foreground'
                     : 'text-muted-foreground hover:text-foreground',

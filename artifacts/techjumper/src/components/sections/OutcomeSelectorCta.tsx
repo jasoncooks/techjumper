@@ -57,15 +57,15 @@ export function OutcomeSelectorCta() {
               exit={{ opacity: 0, y: -8 }}
               data-testid="status-discovery-submitted"
               aria-live="polite"
-              className="flex flex-col items-center px-1 py-6 text-center"
+              className="flex flex-col items-center px-1 py-4 text-center sm:py-6"
             >
               <div className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary">
                 <CheckCircle2 className="size-6" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 font-serif text-2xl font-semibold text-foreground">
+              <h3 className="mt-4 text-balance font-serif text-2xl font-semibold text-foreground sm:text-wrap">
                 One more step to book your call.
               </h3>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-sm">
                 This form does not send your request yet. Email us at{' '}
                 <a
                   href={mailtoHref}
@@ -79,7 +79,7 @@ export function OutcomeSelectorCta() {
                 <a
                   href={mailtoHref}
                   data-testid="link-mailto-details"
-                  className="inline-flex items-center gap-1.5 rounded-md text-xs font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 text-xs font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:min-h-0 sm:px-0"
                 >
                   Send extra details via email
                   <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -88,7 +88,7 @@ export function OutcomeSelectorCta() {
                   type="button"
                   onClick={handleReset}
                   data-testid="button-reset-selector"
-                  className="inline-flex items-center gap-1.5 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:min-h-0 sm:px-0"
                 >
                   <RotateCcw className="size-3.5" aria-hidden="true" />
                   Start over
@@ -132,7 +132,7 @@ export function OutcomeSelectorCta() {
                         }}
                         aria-describedby={error ? 'hero-form-error' : undefined}
                         data-testid="input-hero-email"
-                        className="h-11 w-full rounded-xl border border-border bg-background pr-3 pl-10 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
+                        className="min-h-12 w-full rounded-xl border border-border bg-background pr-3 pl-10 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:ring-2 focus-visible:ring-ring/30 sm:h-11 sm:min-h-0 sm:text-sm"
                       />
                     </div>
                   </div>
@@ -152,7 +152,7 @@ export function OutcomeSelectorCta() {
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
                       data-testid="input-hero-note"
-                      className="h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
+                      className="min-h-12 w-full rounded-xl border border-border bg-background px-3.5 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:ring-2 focus-visible:ring-ring/30 sm:h-11 sm:min-h-0 sm:text-sm"
                     />
                   </div>
 
@@ -160,7 +160,7 @@ export function OutcomeSelectorCta() {
                     type="submit"
                     disabled={submitting}
                     data-testid="button-hero-submit"
-                    className="metal-primary group/btn inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:opacity-60 lg:w-auto"
+                    className="metal-primary group/btn inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:opacity-60 sm:h-11 sm:min-h-0 sm:px-6 sm:text-sm lg:w-auto"
                   >
                     <CalendarCheck className="size-4" aria-hidden="true" />
                     <span>{submitting ? 'Sending...' : 'Book a discovery call'}</span>
@@ -171,7 +171,7 @@ export function OutcomeSelectorCta() {
                   </button>
                 </div>
 
-                <p className="mt-2.5 text-xs text-muted-foreground">
+                <p className="mt-2.5 text-[13px] text-muted-foreground sm:text-xs">
                   We&apos;ll reply with a few times that work for you. No spam, no sales sequence.
                 </p>
 
@@ -180,7 +180,7 @@ export function OutcomeSelectorCta() {
                     id="hero-form-error"
                     role="alert"
                     data-testid="text-hero-form-error"
-                    className="mt-2.5 text-xs font-medium text-destructive"
+                    className="mt-2.5 text-[13px] font-medium text-destructive sm:text-xs"
                   >
                     {error}
                   </p>
