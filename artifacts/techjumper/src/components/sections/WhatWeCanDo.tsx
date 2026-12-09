@@ -145,7 +145,7 @@ export function WhatWeCanDo({ onSelectOutcome }: WhatWeCanDoProps) {
               <Reveal key={service.id} delay={(index % 3) * 0.06} className="h-full">
                 <div
                   data-testid={`card-service-${service.id}`}
-                  className="metal-card group flex h-full flex-col justify-between rounded-2xl border border-border p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_10px_30px_hsl(var(--primary)/0.18)]"
+                  className="metal-card group flex h-full flex-col justify-between rounded-2xl border border-border p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

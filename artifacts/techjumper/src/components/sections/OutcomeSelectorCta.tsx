@@ -245,7 +245,7 @@ export function OutcomeSelectorCta({ selectedIds, onToggleId }: OutcomeSelectorC
                       className={cn(
                         'group relative flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card',
                         active
-                          ? 'border-primary bg-primary/[0.06] shadow-[0_2px_12px_hsl(var(--primary)/0.12)]'
+                          ? 'border-primary bg-primary/[0.06]'
                           : 'border-border bg-background/60 hover:border-primary/40 hover:bg-background',
                       )}
                     >
@@ -361,7 +361,7 @@ export function OutcomeSelectorCta({ selectedIds, onToggleId }: OutcomeSelectorC
                     type="submit"
                     disabled={submitting}
                     data-testid="button-hero-submit"
-                    className="metal-primary group/btn inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:opacity-60 lg:w-auto"
+                    className="metal-primary group/btn inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:opacity-60 lg:w-auto"
                   >
                     <CalendarCheck className="size-4" aria-hidden="true" />
                     <span>{submitting ? 'Sending...' : 'Book a discovery call'}</span>

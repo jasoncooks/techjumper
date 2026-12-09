@@ -33,15 +33,6 @@ export function Contact() {
       aria-labelledby="final-cta-heading"
       className="relative scroll-mt-20 overflow-hidden metal-emerald-panel px-5 py-20 text-foreground sm:px-6 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[hsl(152_78%_52%/0.20)] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-foreground/10 blur-3xl"
-      />
-
       <div className="relative mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <Reveal>
           <span className="text-xs font-medium uppercase tracking-[0.18em] text-primary">
