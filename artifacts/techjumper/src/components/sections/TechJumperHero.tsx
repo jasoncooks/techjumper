@@ -37,11 +37,9 @@ export function TechJumperHero() {
     <Component
       badge="TechJumper · Leads"
       title="The window between lead and conversion has never been [[more of an opportunity]]."
-      subtitle="Our custom agent system covers 100% of the leads on hand."
-      primaryCtaLabel="Book a discovery call"
-      primaryCtaHref="#get-started"
-      secondaryCtaLabel="See how it works"
-      secondaryCtaHref="#lead-coverage"
+      subtitle="Helping companies get the most out of their leads."
+      bridgeCtaLabel="Get Started"
+      bridgeCtaHref="#get-started"
     />
   );
 }
