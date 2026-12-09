@@ -63,12 +63,17 @@ export function OutcomeSelectorCta() {
                 <CheckCircle2 className="size-6" aria-hidden="true" />
               </div>
               <h3 className="mt-4 font-serif text-2xl font-semibold text-foreground">
-                Thanks, you&apos;re on the list.
+                One more step to book your call.
               </h3>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-                We&apos;ll email{' '}
-                <span className="font-medium text-foreground">{email.trim()}</span> with a few
-                times for your free discovery call.
+                This form does not send your request yet. Email us at{' '}
+                <a
+                  href={mailtoHref}
+                  className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                >
+                  partners@techjumper.com
+                </a>{' '}
+                and we&apos;ll reply with a few times that work for you.
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                 <a

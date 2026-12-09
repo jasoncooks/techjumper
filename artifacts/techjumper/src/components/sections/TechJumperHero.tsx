@@ -35,7 +35,7 @@ export const workflowSteps: WorkflowStep[] = [
 export function TechJumperHero() {
   return (
     <Component
-      badge="TechJumper · Estimate recovery for contractors"
+      badge="TechJumper · Leads"
       title="The window between lead and conversion has never been [[more of an opportunity]]."
       subtitle="Our custom agent system covers 100% of the leads on hand."
       primaryCtaLabel="Book a discovery call"
@@ -43,9 +43,9 @@ export function TechJumperHero() {
       secondaryCtaLabel="See how it works"
       secondaryCtaHref="#how-it-works"
       metrics={[
-        { value: 'Booked', label: 'you pay when an appointment books' },
-        { value: 'Unsold', label: 'estimates you already sent, worked again' },
-        { value: 'Calendar', label: 'appointments land on yours' },
+        { value: 'Sorted', label: 'every lead that comes in' },
+        { value: 'Worked', label: 'followed up without waiting on a desk' },
+        { value: 'Covered', label: '100% of the leads on hand' },
       ]}
     />
   );

@@ -10,9 +10,9 @@ export default function Home() {
       <main id="main-content">
         <TechJumperHero />
         <ComparisonSection />
-        <GetStarted />
         <KlyvBeamSection />
         <WorkflowNodeSection />
+        <GetStarted />
       </main>
     </div>
   );

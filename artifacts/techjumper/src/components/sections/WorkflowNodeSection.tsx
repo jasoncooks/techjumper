@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Globe, Play, RotateCcw, Send, Sparkles } from 'lucide-react';
+import { CalendarCheck, Inbox, MessageSquare, Play, RotateCcw } from 'lucide-react';
 import {
   AgentNodeCard,
   AgentNodeParam,
@@ -84,16 +84,15 @@ function Connector({
    Section
    ========================================================================== */
 
+const INITIAL_EVENT = 'Press "Run the example" to watch one lead get worked.';
+
 export function WorkflowNodeSection() {
   const [statuses, setStatuses] = useState<NodeStatus[]>(['idle', 'idle', 'idle']);
   const [selected, setSelected] = useState(0);
-  const [failLast, setFailLast] = useState(false);
-  const [toggles, setToggles] = useState({ follow: true, robots: true, citations: true, mention: false });
-  const [event, setEvent] = useState('Press “Run workflow” to watch the steps run in order.');
+  const [toggles, setToggles] = useState({ replyNow: true, saveLead: true, optOut: true, reminder: true });
+  const [event, setEvent] = useState(INITIAL_EVENT);
 
   const alive = useRef(true);
-  const failRef = useRef(failLast);
-  failRef.current = failLast;
   const animate = !usePrefersReducedMotion();
 
   useEffect(() => {
@@ -106,52 +105,43 @@ export function WorkflowNodeSection() {
   const setStatus = (index: number, status: NodeStatus) =>
     setStatuses((list) => list.map((s, i) => (i === index ? status : s)));
 
-  // Runs one step. Returns false if it failed.
-  const runStep = useCallback(async (index: number): Promise<boolean> => {
+  // Runs one step, always to completion.
+  const runStep = useCallback(async (index: number): Promise<void> => {
     setStatus(index, 'running');
     await wait(DURATIONS[index]);
-    if (!alive.current) return false;
-
-    const failed = failRef.current && index === 2;
-    setStatus(index, failed ? 'error' : 'completed');
-    return !failed;
+    if (!alive.current) return;
+    setStatus(index, 'completed');
   }, []);
 
   const runWorkflow = async () => {
     setStatuses(['idle', 'idle', 'idle']);
-    setEvent('Workflow started.');
+    setEvent('Working one lead.');
     for (let i = 0; i < 3; i++) {
-      const ok = await runStep(i);
+      await runStep(i);
       if (!alive.current) return;
-      if (!ok) {
-        setEvent('The workflow stopped at the last step. Fix the problem, then press Retry on that node.');
-        return;
-      }
     }
-    setEvent('Workflow finished. All three steps completed.');
+    setEvent('The lead was taken in, followed up, and booked.');
   };
 
   const reset = () => {
     setStatuses(['idle', 'idle', 'idle']);
-    setEvent('Everything is back to idle.');
+    setEvent(INITIAL_EVENT);
   };
 
   const busy = statuses.includes('running');
 
   return (
     <section
-      id="interactive-ai-agent-workflow-node-card"
-      aria-label="Interactive AI Agent Workflow Node Card"
+      id="lead-agents"
+      aria-label="Three agents work every lead"
       className="relative bg-background px-5 py-16 sm:px-6 sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1320px]">
-        <p className="mb-4 text-sm text-muted-foreground">Interactive AI Agent Workflow Node Card</p>
-
-        <h2 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          Daily news digest
+        <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          Three agents work every lead
         </h2>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Three agents, one after another. Collect the stories, write a short summary and post it to your team.
+          Intake, follow up, and booking, one after another.
         </p>
 
         {/* Controls */}
@@ -163,7 +153,7 @@ export function WorkflowNodeSection() {
             className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground outline-none transition-all hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] disabled:opacity-50"
           >
             <Play size={15} aria-hidden="true" />
-            Run workflow
+            Run the example
           </button>
           <button
             type="button"
@@ -174,15 +164,6 @@ export function WorkflowNodeSection() {
             <RotateCcw size={15} aria-hidden="true" />
             Reset
           </button>
-          <label className="ml-1 flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-muted-foreground">
-            <input
-              type="checkbox"
-              checked={failLast}
-              onChange={(e) => setFailLast(e.target.checked)}
-              className="h-4 w-4 rounded border-border accent-[#1E4FD6]"
-            />
-            Make the last step fail
-          </label>
         </div>
 
         <p className="mt-4 text-sm text-muted-foreground sm:hidden">Scroll the canvas sideways to see the whole workflow.</p>
@@ -199,39 +180,37 @@ export function WorkflowNodeSection() {
             <div style={{ marginTop: NODE_TOPS[0] }}>
               <AgentNodeCard
                 className="w-80"
-                title="Web Scraper"
-                subtitle="Collects today's headlines"
-                icon={<Globe size={18} aria-hidden="true" />}
+                title="Intake"
+                subtitle="Takes in the new lead"
+                icon={<Inbox size={18} aria-hidden="true" />}
                 status={statuses[0]}
                 selected={selected === 0}
                 onSelect={() => setSelected(0)}
                 onRunNode={() => {
-                  setEvent('Ran the Web Scraper on its own.');
+                  setEvent('Ran Intake on its own.');
                   void runStep(0);
                 }}
                 showInputPort={false}
-                outputLabel="Articles"
+                outputLabel="Lead"
                 outputConnected
-                onOutputPortClick={() =>
-                  setEvent('Output port clicked. In an editor, this is where you would start dragging a new line.')
-                }
-                footer={statuses[0] === 'completed' ? '25 articles collected' : 'Ready to run'}
+                onOutputPortClick={() => setEvent('The lead passes to Follow up.')}
+                footer={statuses[0] === 'completed' ? 'Lead taken in' : 'Ready to run'}
               >
                 <AgentNodeParams>
-                  <AgentNodeParam label="Source" value="news.example.com" mono />
-                  <AgentNodeParam label="Selector" value="article h2" mono />
-                  <AgentNodeParam label="Max pages" value="25" />
+                  <AgentNodeParam label="Source" value="Call, form, or QR code" />
+                  <AgentNodeParam label="Came in" value="Today" />
+                  <AgentNodeParam label="Details" value="Name, phone, and what they need" />
                 </AgentNodeParams>
                 <div className="mt-3 space-y-2 border-t border-border pt-3">
                   <AgentNodeToggle
-                    label="Follow links"
-                    checked={toggles.follow}
-                    onCheckedChange={(v) => setToggles((t) => ({ ...t, follow: v }))}
+                    label="Reply right away"
+                    checked={toggles.replyNow}
+                    onCheckedChange={(v) => setToggles((t) => ({ ...t, replyNow: v }))}
                   />
                   <AgentNodeToggle
-                    label="Respect robots.txt"
-                    checked={toggles.robots}
-                    onCheckedChange={(v) => setToggles((t) => ({ ...t, robots: v }))}
+                    label="Save the lead"
+                    checked={toggles.saveLead}
+                    onCheckedChange={(v) => setToggles((t) => ({ ...t, saveLead: v }))}
                   />
                 </div>
               </AgentNodeCard>
@@ -243,34 +222,33 @@ export function WorkflowNodeSection() {
             <div style={{ marginTop: NODE_TOPS[1] }}>
               <AgentNodeCard
                 className="w-80"
-                title="LLM Summarizer"
-                subtitle="Writes a short digest"
-                icon={<Sparkles size={18} aria-hidden="true" />}
+                title="Follow up"
+                subtitle="Works the lead or the open estimate"
+                icon={<MessageSquare size={18} aria-hidden="true" />}
                 status={statuses[1]}
                 selected={selected === 1}
                 onSelect={() => setSelected(1)}
                 onRunNode={() => {
-                  setEvent('Ran the Summarizer on its own.');
+                  setEvent('Ran Follow up on its own.');
                   void runStep(1);
                 }}
-                inputLabel="Articles"
-                outputLabel="Summary"
+                inputLabel="Lead"
+                outputLabel="Reply"
                 inputConnected
                 outputConnected
-                onInputPortClick={() => setEvent('Input port clicked on the Summarizer.')}
-                footer={statuses[1] === 'completed' ? 'Summary ready · 212 words' : 'Waiting for articles'}
+                onInputPortClick={() => setEvent('Follow up receives the lead from Intake.')}
+                footer={statuses[1] === 'completed' ? 'Follow up sent' : 'Waiting for the lead'}
               >
                 <AgentNodeParams>
-                  <AgentNodeParam label="Model" value="summary-v2" mono />
-                  <AgentNodeParam label="Temperature" value="0.3" />
-                  <AgentNodeParam label="Max tokens" value="512" />
+                  <AgentNodeParam label="List" value="Open leads and estimates" />
+                  <AgentNodeParam label="Timing" value="Same day" />
+                  <AgentNodeParam label="Offer" value="Two open times" />
                 </AgentNodeParams>
                 <div className="mt-3 border-t border-border pt-3">
                   <AgentNodeToggle
-                    label="Include citations"
-                    description="Link each point to its story"
-                    checked={toggles.citations}
-                    onCheckedChange={(v) => setToggles((t) => ({ ...t, citations: v }))}
+                    label="Stop if they opt out"
+                    checked={toggles.optOut}
+                    onCheckedChange={(v) => setToggles((t) => ({ ...t, optOut: v }))}
                   />
                 </div>
               </AgentNodeCard>
@@ -282,32 +260,31 @@ export function WorkflowNodeSection() {
             <div style={{ marginTop: NODE_TOPS[2] }}>
               <AgentNodeCard
                 className="w-80"
-                title="Slack Publisher"
-                subtitle="Posts the digest to your team"
-                icon={<Send size={18} aria-hidden="true" />}
+                title="Booked"
+                subtitle="Puts the appointment on your calendar"
+                icon={<CalendarCheck size={18} aria-hidden="true" />}
                 status={statuses[2]}
                 selected={selected === 2}
                 onSelect={() => setSelected(2)}
                 onRunNode={() => {
-                  setEvent('Ran the Slack Publisher on its own.');
+                  setEvent('Ran Booked on its own.');
                   void runStep(2);
                 }}
-                inputLabel="Summary"
+                inputLabel="Reply"
                 inputConnected
                 showOutputPort={false}
-                errorMessage="Slack returned 403. The bot has not been added to #daily-digest."
-                footer={statuses[2] === 'completed' ? 'Posted to #daily-digest' : 'Waiting for the summary'}
+                footer={statuses[2] === 'completed' ? 'Appointment booked' : 'Waiting for the reply'}
               >
                 <AgentNodeParams>
-                  <AgentNodeParam label="Channel" value="#daily-digest" mono />
-                  <AgentNodeParam label="Format" value="Markdown" />
-                  <AgentNodeParam label="Schedule" value="Weekdays, 8:00" />
+                  <AgentNodeParam label="Calendar" value="Yours" />
+                  <AgentNodeParam label="When" value="Thursday, 10:00 AM" />
+                  <AgentNodeParam label="Notify" value="You get a heads up" />
                 </AgentNodeParams>
                 <div className="mt-3 border-t border-border pt-3">
                   <AgentNodeToggle
-                    label="Mention the channel"
-                    checked={toggles.mention}
-                    onCheckedChange={(v) => setToggles((t) => ({ ...t, mention: v }))}
+                    label="Send a reminder"
+                    checked={toggles.reminder}
+                    onCheckedChange={(v) => setToggles((t) => ({ ...t, reminder: v }))}
                   />
                 </div>
               </AgentNodeCard>

@@ -82,10 +82,6 @@ export function ComparisonSection() {
             </ul>
           </motion.div>
         </div>
-
-        <p className="mt-6 text-center text-xs text-muted-foreground">
-          2021 figures are round illustrative examples, not quoted prices.
-        </p>
       </div>
     </section>
   );

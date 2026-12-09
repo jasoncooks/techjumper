@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Check, ShieldCheck } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { OutcomeSelectorCta } from '@/components/sections/OutcomeSelectorCta';
 import { workflowSteps } from '@/components/sections/TechJumperHero';
 import { PipelineDemo } from '@/components/ui/agency-pipeline-hero';
@@ -28,7 +28,7 @@ export function GetStarted() {
 
           <PipelineDemo
             workflowSteps={workflowSteps}
-            pipelineTitle="Estimate recovery pipeline"
+            pipelineTitle="Estimate recovery"
             className="mt-8 w-full max-w-3xl text-left"
           />
 
@@ -41,15 +41,7 @@ export function GetStarted() {
               <Check className="size-3.5 text-primary" aria-hidden="true" />
               Free discovery call
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-primary" aria-hidden="true" />
-              100% money-back guarantee
-            </span>
           </div>
-
-          <p className="mt-3 text-xs text-muted-foreground">
-            No pressure. No jargon. Just a real conversation about what&apos;s slowing you down.
-          </p>
         </motion.div>
       </div>
     </section>
