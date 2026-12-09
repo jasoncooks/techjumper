@@ -54,9 +54,9 @@ export function RoiSection() {
     <section
       id="roi"
       aria-label="Return on investment"
-      className="relative scroll-mt-24 bg-background px-5 py-16 sm:px-6 sm:py-24"
+      className="relative scroll-mt-24 bg-background px-5 py-12 sm:px-6 sm:py-16"
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-10">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
         <div className="flex flex-col items-start gap-4">
           <Badge variant="secondary" className="h-7 px-3 text-primary">
             Calculate your ROI
@@ -67,8 +67,8 @@ export function RoiSection() {
         </div>
 
         <div className="flex w-full flex-col gap-2 rounded-3xl border border-border bg-card p-1 shadow-sm lg:flex-row">
-          <div className="flex flex-1 flex-col gap-10 p-6 sm:p-8 lg:p-10">
-            <div className="flex flex-col gap-8">
+          <div className="flex flex-1 flex-col gap-6 p-5 sm:p-6 lg:p-8">
+            <div className="flex flex-col gap-5">
               <div>
                 <p className="text-lg font-medium leading-relaxed text-foreground">
                   How many leads come in each month?
@@ -78,10 +78,10 @@ export function RoiSection() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-8">
-                <div className="flex items-baseline justify-center gap-2 text-5xl font-bold tracking-tight text-foreground">
+              <div className="flex flex-col gap-5">
+                <div className="flex items-baseline justify-center gap-2 text-3xl font-bold tracking-tight text-foreground">
                   <span>{formatNumber(leads)}</span>
-                  <span className="text-2xl font-semibold text-muted-foreground">leads</span>
+                  <span className="text-lg font-semibold text-muted-foreground">leads</span>
                 </div>
                 <div className="mx-auto grid w-full gap-4">
                   <Slider
@@ -144,10 +144,10 @@ export function RoiSection() {
             </div>
           </div>
 
-          <div className="flex w-full flex-col items-center justify-between gap-8 rounded-2xl bg-muted p-6 sm:p-8 lg:w-[26rem] lg:p-10">
+          <div className="flex w-full flex-col items-center justify-between gap-5 rounded-2xl bg-muted p-5 sm:p-6 lg:w-[26rem] lg:p-8">
             <div className="flex w-full flex-col items-center gap-2 text-center">
               <h3 className="font-medium tracking-tight text-foreground">Monthly ROI</h3>
-              <div className="mt-2 flex items-baseline gap-1 text-6xl font-bold tracking-tight text-foreground sm:text-7xl">
+              <div className="mt-2 flex items-baseline gap-1 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                 <span>$</span>
                 <AnimatePresence mode="popLayout" initial={false}>
                   {roiChars.map((char, index) => (
@@ -207,7 +207,7 @@ export function RoiSection() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:p-8">
+        <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:p-6">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </div>
