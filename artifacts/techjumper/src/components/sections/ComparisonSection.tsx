@@ -35,7 +35,7 @@ export function ComparisonSection() {
           className="text-center"
         >
           <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Lead Conversion Just Got Cheaper and Easier
+            Lead Conversion is now Cheaper and Easier
           </h2>
         </motion.div>
 
