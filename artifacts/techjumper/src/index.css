@@ -199,3 +199,20 @@ html {
   background: hsl(var(--primary) / 0.25);
   color: hsl(var(--foreground));
 }
+
+/* Klyv animated beam: one pulse travels along the connector path. */
+@keyframes beam-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: var(--beam-travel);
+  }
+}
+
+/* Hold the beam still when the visitor asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-only {
+    animation: none !important;
+  }
+}
