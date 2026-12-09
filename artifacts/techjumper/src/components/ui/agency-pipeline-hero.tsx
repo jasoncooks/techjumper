@@ -171,7 +171,7 @@ function Node({ step, status, reduced }: { step: WorkflowStep; status: NodeStatu
 
       <div>
         <p className="text-xs font-semibold leading-4">{step.label}</p>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{status === "pending" ? "Queued" : status === "active" ? "Running" : "Done"}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground sm:text-[11px]">{status === "pending" ? "Queued" : status === "active" ? "Running" : "Done"}</p>
       </div>
     </div>
   );
@@ -285,7 +285,7 @@ export function PipelineDemo({
 
           <span
             className={cn(
-              "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium",
+              "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium sm:text-[11px]",
               runState === "running" && "border-amber-500/40 bg-amber-500/10 text-amber-700",
               runState === "complete" && "border-primary/30 bg-primary/10 text-primary",
               runState === "idle" && "border-border bg-muted text-muted-foreground"
@@ -316,7 +316,7 @@ export function PipelineDemo({
 
         {/* Execution log */}
         <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-muted/50">
-          <div className="flex items-center justify-between border-b border-border px-3 py-2 text-[11px] font-medium text-muted-foreground">
+          <div className="flex items-center justify-between border-b border-border px-3 py-2 text-xs font-medium text-muted-foreground sm:text-[11px]">
             <span>Execution log</span>
             <span className="tabular-nums">{logs.length} events</span>
           </div>
@@ -352,7 +352,7 @@ export function PipelineDemo({
         </button>
       </div>
 
-      <p className="mt-3 text-center text-[11px] text-muted-foreground">Illustrative example. Not a live dashboard.</p>
+      <p className="mt-3 text-center text-xs text-muted-foreground sm:text-[11px]">Illustrative example. Not a live dashboard.</p>
     </motion.div>
   );
 }
@@ -387,27 +387,27 @@ export function Component({
         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_80%_60%_at_60%_30%,black,transparent)]" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-10 sm:px-8 sm:py-24">
         <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium shadow-sm">
           <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
           {badge}
         </motion.span>
 
-        <motion.h1 {...rise(0.08)} className="mx-auto mt-6 max-w-3xl text-center font-serif text-[2.5rem] font-semibold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl">
+        <motion.h1 {...rise(0.08)} className="mx-auto mt-5 max-w-3xl text-balance text-center font-serif text-[clamp(2rem,8vw,2.25rem)] font-semibold leading-[1.1] tracking-tight sm:mt-6 sm:text-5xl sm:text-wrap xl:text-6xl">
           {renderTitle(title)}
         </motion.h1>
 
-        <motion.p {...rise(0.16)} className="mx-auto mt-8 max-w-3xl text-center text-base leading-7 text-muted-foreground sm:text-lg">
+        <motion.p {...rise(0.16)} className="mx-auto mt-5 max-w-3xl text-center text-base leading-7 text-muted-foreground sm:mt-8 sm:text-lg">
           {subtitle}
         </motion.p>
 
-        <motion.div {...rise(0.24)} className="mt-12 w-full max-w-[1000px]">
+        <motion.div {...rise(0.24)} className="mt-8 w-full max-w-[1000px] sm:mt-12">
           <GlowBridge ctaLabel={bridgeCtaLabel} ctaHref={bridgeCtaHref} />
         </motion.div>
 
         {/* Key numbers, shown only when metrics are passed in. */}
         {metrics && metrics.length > 0 ? (
-          <motion.dl {...rise(0.32)} className="mx-auto mt-10 grid w-full max-w-xl grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card/70 backdrop-blur">
+          <motion.dl {...rise(0.32)} className="mx-auto mt-8 grid w-full max-w-xl grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card/70 backdrop-blur sm:mt-10">
             {metrics.map((m) => (
               <div key={m.label} className="px-3 py-4 text-center sm:px-5">
                 <dt className="sr-only">{m.label}</dt>

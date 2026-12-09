@@ -15,7 +15,7 @@ function BeamNode({ nodeRef, icon: Icon, label }: BeamNodeProps) {
       <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-foreground">
         <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden />
       </div>
-      <span className="whitespace-nowrap text-[11px] leading-none text-muted-foreground">{label}</span>
+      <span className="whitespace-nowrap text-xs leading-none text-muted-foreground sm:text-[11px]">{label}</span>
     </div>
   );
 }
@@ -33,11 +33,10 @@ export function LeadBeamDiagram() {
     <div
       ref={container}
       className={cn(
-        'relative mt-7 flex w-full items-center justify-between gap-4 overflow-hidden rounded-2xl border border-border bg-card p-6',
-        'sm:gap-6 sm:p-8',
+        'relative mt-5 flex w-full items-center justify-between gap-3 overflow-hidden rounded-2xl border border-border bg-card px-5 py-5 sm:mt-7 sm:gap-6 sm:p-8',
       )}
     >
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6 sm:gap-8">
         <BeamNode nodeRef={calls} icon={Phone} label="Calls" />
         <BeamNode nodeRef={forms} icon={ClipboardList} label="Forms" />
         <BeamNode nodeRef={estimates} icon={FileText} label="Estimates" />
@@ -45,7 +44,7 @@ export function LeadBeamDiagram() {
 
       <BeamNode nodeRef={agents} icon={Bot} label="Agents" />
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6 sm:gap-8">
         <BeamNode nodeRef={followed} icon={MessageSquare} label="Followed up" />
         <BeamNode nodeRef={booked} icon={CalendarCheck} label="Booked" />
       </div>

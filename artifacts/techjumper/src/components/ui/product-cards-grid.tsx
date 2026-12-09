@@ -21,7 +21,7 @@ export function ProductCardsGrid({ items, className }: ProductCardsGridProps) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className={cn('grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3', className)}>
+    <div className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3', className)}>
       {items.map((item, index) => (
         <motion.div
           key={item.href}
@@ -36,21 +36,21 @@ export function ProductCardsGrid({ items, className }: ProductCardsGridProps) {
         >
           <Link
             href={item.href}
-            className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-6"
           >
             <div>
-              <span className="grid size-11 place-items-center rounded-xl bg-accent text-primary [&>svg]:size-5">
+              <span className="grid size-10 place-items-center rounded-xl bg-accent text-primary [&>svg]:size-4 sm:size-11 sm:[&>svg]:size-5">
                 {item.icon}
               </span>
-              <h3 className="mt-5 font-serif text-lg font-semibold text-card-foreground">
+              <h3 className="mt-4 font-serif text-lg font-semibold text-card-foreground sm:mt-5">
                 {item.title}
               </h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground sm:text-sm">
                 {item.description}
               </p>
             </div>
 
-            <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary">
+            <span className="mt-5 inline-flex min-h-11 items-center gap-1 text-[15px] font-medium text-primary sm:mt-6 sm:min-h-0 sm:text-sm">
               View {item.title}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </span>

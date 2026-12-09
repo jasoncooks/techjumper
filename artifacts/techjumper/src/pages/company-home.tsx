@@ -64,24 +64,24 @@ export default function CompanyHome() {
         <section
           id="products"
           aria-label="Products"
-          className="scroll-mt-24 bg-background px-5 py-16 sm:px-6 sm:py-24"
+          className="scroll-mt-24 bg-background px-5 py-10 sm:px-6 sm:py-24"
         >
           <div className="mx-auto w-full max-w-6xl">
             <motion.h2
               {...rise}
-              className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+              className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-4xl"
             >
               Products
             </motion.h2>
-            <div className="mt-8">
+            <div className="mt-6 sm:mt-8">
               <ProductCardsGrid items={products} />
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-border px-5 py-8 sm:px-6">
-        <div className="mx-auto w-full max-w-6xl text-xs text-muted-foreground">
+      <footer className="border-t border-border px-5 py-10 text-xs leading-5 sm:px-6 sm:py-8 sm:leading-4">
+        <div className="mx-auto w-full max-w-6xl text-muted-foreground">
           TechJumper
         </div>
       </footer>

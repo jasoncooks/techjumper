@@ -35,23 +35,23 @@ export function SplitFeatureSection({
     <section
       id={id}
       aria-label={heading}
-      className="scroll-mt-24 bg-background px-5 py-16 sm:px-6 sm:py-24"
+      className="scroll-mt-24 bg-background px-5 py-10 sm:px-6 sm:py-24"
     >
       <div className="mx-auto grid w-full max-w-6xl gap-4 sm:gap-6 md:grid-cols-2">
         <motion.div
           {...rise(0)}
           className={cn(
-            'flex flex-col justify-center rounded-3xl border border-primary-border bg-primary p-6 text-primary-foreground sm:p-10',
+            'flex flex-col justify-center rounded-3xl border border-primary-border bg-primary p-4 text-primary-foreground sm:p-10',
             reverse && 'md:order-2',
           )}
         >
-          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary-foreground/10 text-primary-foreground [&>svg]:size-7">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-foreground/10 text-primary-foreground [&>svg]:size-5 sm:size-14 sm:[&>svg]:size-7">
             {icon}
           </span>
-          <h2 className="mt-6 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="mt-5 font-serif text-2xl font-semibold tracking-tight sm:mt-6 sm:text-3xl">
             {heading}
           </h2>
-          <p className="mt-4 max-w-prose text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
+          <p className="mt-3 max-w-prose text-[15px] leading-relaxed text-primary-foreground/85 sm:mt-4 sm:text-base">
             {body}
           </p>
         </motion.div>
@@ -59,17 +59,17 @@ export function SplitFeatureSection({
         <motion.div
           {...rise(0.08)}
           className={cn(
-            'rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-10',
+            'rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-10',
             reverse && 'md:order-1',
           )}
         >
-          <ul className="flex h-full flex-col justify-center gap-5">
+          <ul className="flex h-full flex-col justify-center gap-4 sm:gap-5">
             {points.map((point) => (
               <li key={point} className="flex items-start gap-3">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent text-primary">
-                  <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-primary sm:size-6">
+                  <Check className="size-3.5 sm:size-3.5" strokeWidth={2.5} aria-hidden="true" />
                 </span>
-                <span className="text-sm leading-relaxed text-foreground sm:text-base">
+                <span className="text-[15px] leading-relaxed text-foreground sm:text-base">
                   {point}
                 </span>
               </li>

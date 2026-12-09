@@ -183,7 +183,7 @@ function Port({ side, label, top, connected, onClick }: PortProps) {
     <span
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md border border-border bg-popover px-2 py-1 text-[11px] font-medium text-popover-foreground opacity-0 transition-opacity duration-150',
+        'pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md border border-border bg-popover px-2 py-1 text-xs font-medium text-popover-foreground opacity-0 transition-opacity duration-150 sm:text-[11px]',
         'group-hover/port:opacity-100 group-focus-visible/port:opacity-100',
         isLeft ? 'right-full mr-2' : 'left-full ml-2',
       )}
@@ -311,13 +311,13 @@ export const AgentNodeCard = forwardRef<HTMLDivElement, AgentNodeCardProps>(func
         )}
       >
         {/* Header: icon, title and live status */}
-        <header className="flex items-start gap-3 px-4 pb-3 pt-4">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-muted/60 text-foreground">
+        <header className="flex items-start gap-2.5 px-3 pb-2.5 pt-3 sm:gap-3 sm:px-4 sm:pb-3 sm:pt-4">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-muted/60 text-foreground sm:h-10 sm:w-10">
             {icon}
           </span>
 
           <div className="min-w-0 flex-1">
-            <h3 id={titleId} className="truncate text-sm font-semibold leading-5">
+            <h3 id={titleId} className="truncate text-[13px] font-semibold leading-[1.35] sm:text-sm sm:leading-5">
               {title}
             </h3>
             {subtitle && <p className="mt-0.5 leading-snug text-xs text-muted-foreground">{subtitle}</p>}
@@ -327,7 +327,7 @@ export const AgentNodeCard = forwardRef<HTMLDivElement, AgentNodeCardProps>(func
             role="status"
             aria-live="polite"
             className={cn(
-              'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-medium',
+              'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-xs font-medium sm:text-[11px]',
               style.chip,
             )}
           >
@@ -353,12 +353,12 @@ export const AgentNodeCard = forwardRef<HTMLDivElement, AgentNodeCardProps>(func
         </header>
 
         {/* Body */}
-        {children && <div className="px-4 pb-4 pt-1">{children}</div>}
+        {children && <div className="px-3 pb-3 pt-0.5 sm:px-4 sm:pb-4 sm:pt-1">{children}</div>}
 
         {status === 'error' && errorMessage && (
           <div
             role="alert"
-            className="mx-4 mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs leading-relaxed text-red-700"
+            className="mx-3 mb-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs leading-relaxed text-red-700 sm:mx-4 sm:mb-4"
           >
             {errorMessage}
           </div>
@@ -366,7 +366,7 @@ export const AgentNodeCard = forwardRef<HTMLDivElement, AgentNodeCardProps>(func
 
         {/* Bottom bar with the run button */}
         {(footer || onRunNode) && (
-          <footer className="flex items-center justify-between gap-3 border-t border-border bg-muted/30 px-4 py-2.5">
+          <footer className="flex items-center justify-between gap-2.5 border-t border-border bg-muted/30 px-3 py-2 sm:gap-3 sm:px-4 sm:py-2.5">
             <div className="min-w-0 text-xs text-muted-foreground">{footer}</div>
 
             {onRunNode && (
@@ -379,7 +379,7 @@ export const AgentNodeCard = forwardRef<HTMLDivElement, AgentNodeCardProps>(func
                 disabled={running || disabled}
                 aria-busy={running}
                 className={cn(
-                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-medium outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-[0.97] disabled:pointer-events-none',
+                  'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-[0.97] disabled:pointer-events-none sm:h-8 sm:min-h-0 sm:text-xs',
                   running
                     ? 'bg-muted text-muted-foreground'
                     : status === 'idle'
@@ -417,7 +417,7 @@ export const AgentNodeCard = forwardRef<HTMLDivElement, AgentNodeCardProps>(func
 
 /** A list of settings shown as label and value pairs. */
 export function AgentNodeParams({ children }: { children: ReactNode }) {
-  return <dl className="space-y-2.5">{children}</dl>;
+  return <dl className="space-y-1.5 sm:space-y-2.5">{children}</dl>;
 }
 
 export function AgentNodeParam({
@@ -430,7 +430,7 @@ export function AgentNodeParam({
   mono?: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 text-sm">
+    <div className="flex min-h-9 items-center justify-between gap-3 text-[13px] sm:min-h-0 sm:gap-4 sm:text-sm">
       <dt className="shrink-0 text-muted-foreground">{label}</dt>
       <dd
         className={cn(
@@ -461,9 +461,9 @@ export function AgentNodeToggle({
   const labelId = useId();
 
   return (
-    <div className="flex items-center justify-between gap-4 pt-1">
+    <div className="flex min-h-11 items-center justify-between gap-3 pt-0 sm:min-h-0 sm:gap-4 sm:pt-1">
       <div className="min-w-0">
-        <p id={labelId} className="text-sm text-foreground">
+        <p id={labelId} className="text-[13px] text-foreground sm:text-sm">
           {label}
         </p>
         {description && <p className="text-xs text-muted-foreground">{description}</p>}

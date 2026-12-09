@@ -54,23 +54,23 @@ export function RoiSection() {
     <section
       id="roi"
       aria-label="Return on investment"
-      className="relative scroll-mt-24 bg-background px-5 py-12 sm:px-6 sm:py-16"
+      className="relative scroll-mt-24 bg-background px-5 py-10 sm:px-6 sm:py-16"
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
-        <div className="flex flex-col items-start gap-4">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 sm:gap-6">
+        <div className="flex flex-col items-start gap-3 sm:gap-4">
           <Badge variant="secondary" className="h-7 px-3 text-primary">
             Calculate your ROI
           </Badge>
-          <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+          <h2 className="max-w-xl text-[1.5rem] font-semibold leading-tight tracking-tight text-balance text-foreground sm:text-4xl sm:leading-10">
             See what recovered leads are worth
           </h2>
         </div>
 
         <div className="flex w-full flex-col gap-2 rounded-3xl border border-border bg-card p-1 shadow-sm lg:flex-row">
-          <div className="flex flex-1 flex-col gap-6 p-5 sm:p-6 lg:p-8">
-            <div className="flex flex-col gap-5">
+          <div className="flex flex-1 flex-col gap-5 p-4 sm:gap-6 sm:p-6 lg:p-8">
+            <div className="flex flex-col gap-4 sm:gap-5">
               <div>
-                <p className="text-lg font-medium leading-relaxed text-foreground">
+                <p className="text-base font-medium leading-relaxed text-foreground sm:text-lg">
                   How many leads come in each month?
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -78,7 +78,7 @@ export function RoiSection() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-4 sm:gap-5">
                 <div className="flex items-baseline justify-center gap-2 text-3xl font-bold tracking-tight text-foreground">
                   <span>{formatNumber(leads)}</span>
                   <span className="text-lg font-semibold text-muted-foreground">leads</span>
@@ -90,7 +90,7 @@ export function RoiSection() {
                     min={0}
                     max={100}
                     step={1}
-                    className="cursor-grab active:cursor-grabbing"
+                    className="min-h-11 cursor-grab active:cursor-grabbing sm:min-h-0"
                     aria-label="Leads per month"
                   />
                   <span
@@ -122,14 +122,14 @@ export function RoiSection() {
 
             <div className="h-px w-full bg-border" />
 
-            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <label
                 htmlFor="roi-job-value"
                 className="text-base font-medium text-foreground"
               >
                 Average value of a booked job
               </label>
-              <div className="flex h-11 items-center rounded-md border border-input bg-background px-3 focus-within:ring-2 focus-within:ring-ring">
+              <div className="flex h-11 w-full items-center rounded-md border border-input bg-background px-3 focus-within:ring-2 focus-within:ring-ring sm:w-auto">
                 <span className="mr-1 text-base font-medium text-muted-foreground">$</span>
                 <input
                   id="roi-job-value"
@@ -138,16 +138,16 @@ export function RoiSection() {
                   step={100}
                   value={jobValue}
                   onChange={(event) => setJobValue(Number(event.target.value) || 0)}
-                  className="w-24 bg-transparent text-lg font-bold tracking-tight text-foreground outline-none"
+                  className="w-full bg-transparent text-base font-bold tracking-tight text-foreground outline-none sm:w-24 sm:text-lg"
                 />
               </div>
             </div>
           </div>
 
-          <div className="flex w-full flex-col items-center justify-between gap-5 rounded-2xl bg-muted p-5 sm:p-6 lg:w-[26rem] lg:p-8">
+          <div className="flex w-full flex-col items-center justify-between gap-4 rounded-2xl bg-muted p-4 sm:gap-5 sm:p-6 lg:w-[26rem] lg:p-8">
             <div className="flex w-full flex-col items-center gap-2 text-center">
               <h3 className="font-medium tracking-tight text-foreground">Monthly ROI</h3>
-              <div className="mt-2 flex items-baseline gap-1 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              <div className="mt-1 flex items-baseline gap-1 text-[1.75rem] font-bold tracking-tight text-foreground sm:mt-2 sm:text-4xl">
                 <span>$</span>
                 <AnimatePresence mode="popLayout" initial={false}>
                   {roiChars.map((char, index) => (
@@ -165,15 +165,20 @@ export function RoiSection() {
                   ))}
                 </AnimatePresence>
               </div>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-1 text-sm text-muted-foreground sm:mt-2">
                 Recovered revenue minus the Lead Coverage fee
               </p>
-              <Button type="button" size="lg" className="mt-4 w-full" onClick={scrollToPricing}>
+              <Button
+                type="button"
+                size="lg"
+                className="mt-3 min-h-12 w-full sm:mt-4 sm:min-h-10"
+                onClick={scrollToPricing}
+              >
                 See pricing
               </Button>
             </div>
 
-            <div className="flex w-full flex-col gap-3 text-sm">
+            <div className="flex w-full flex-col gap-2 text-sm sm:gap-3">
               <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Breakdown
               </p>
@@ -181,7 +186,7 @@ export function RoiSection() {
                 <span className="text-muted-foreground">Leads per month</span>
                 <span className="font-medium text-foreground">{formatNumber(leads)}</span>
               </div>
-              <div className="rounded-md bg-background px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+              <div className="rounded-md bg-background px-3 py-1.5 text-xs leading-relaxed text-muted-foreground sm:py-2">
                 Placeholder assumption: 1 in 5 leads that would have gone cold gets booked.
               </div>
               <div className="flex items-center justify-between gap-4">
@@ -207,11 +212,11 @@ export function RoiSection() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:p-6">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-6">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:h-12 sm:w-12">
+            <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
           </div>
-          <p className="text-base leading-relaxed text-foreground">
+          <p className="text-[0.9375rem] leading-relaxed text-foreground sm:text-base">
             30-day money-back guarantee. If we do not book enough work to cover what you paid in the
             first 30 days, you get your money back.
           </p>

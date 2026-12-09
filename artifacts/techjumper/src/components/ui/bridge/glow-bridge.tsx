@@ -73,8 +73,8 @@ const FALLBACK_BULB_POINTS = [
   { x: 764, y: 214 },
 ];
 
-const VERTICAL_PATH = "M 28 26 L 28 234";
-const VERTICAL_VIEW_BOX = { width: 56, height: 260 };
+const VERTICAL_PATH = "M 28 22 L 28 198";
+const VERTICAL_VIEW_BOX = { width: 56, height: 220 };
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces                                                       */
@@ -112,7 +112,7 @@ function GetStartedButton({
   );
 }
 
-function PillRow({ item, compact = false }: { item: IconItem; compact?: boolean }) {
+function PillRow({ item, compact = false, className }: { item: IconItem; compact?: boolean; className?: string }) {
   const Icon = item.icon;
   return (
     <div
@@ -120,7 +120,8 @@ function PillRow({ item, compact = false }: { item: IconItem; compact?: boolean 
         "flex items-center rounded-full border border-[#E3E1DB] bg-white text-[#3B404B]",
         compact
           ? "gap-0.5 px-0.5 py-1 text-[11px] leading-none tracking-[-0.04em]"
-          : "gap-2 px-3 py-2 text-[13px] leading-none"
+          : "gap-2 px-3 py-2 text-[13px] leading-none",
+        className
       )}
     >
       <Icon
@@ -214,8 +215,8 @@ function AgentBadge({
 function DownArrow() {
   return (
     <div className="flex justify-center" aria-hidden="true">
-      <span className="grid size-7 place-items-center rounded-full border border-[#E3E1DB] bg-white text-primary">
-        <ArrowDown className="size-4" />
+      <span className="grid size-6 place-items-center rounded-full border border-[#E3E1DB] bg-white text-primary">
+        <ArrowDown className="size-3.5" />
       </span>
     </div>
   );
@@ -416,13 +417,13 @@ function MobileScene({
   reduced: boolean;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-3">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-2.5">
       {/* Budget spent */}
-      <div className="rounded-2xl border border-[#E3E1DB] bg-white p-4">
+      <div className="rounded-2xl border border-[#E3E1DB] bg-white p-3.5">
         <p className="font-serif text-sm font-semibold text-[#22262E]">Budget spent</p>
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-2.5 grid grid-cols-2 gap-2">
           {SPEND.map((item) => (
-            <PillRow key={item.label} item={item} />
+            <PillRow key={item.label} item={item} className="py-1.5" />
           ))}
         </div>
       </div>
@@ -430,9 +431,9 @@ function MobileScene({
       <DownArrow />
 
       {/* Agent rail crossing from spend to revenue */}
-      <div className="rounded-2xl border border-[#E3E1DB] bg-[#F7F7F5] p-3">
+      <div className="rounded-2xl border border-[#E3E1DB] bg-[#F7F7F5] p-2.5">
         <div className="grid grid-cols-[56px_minmax(0,1fr)] gap-3">
-          <div className="relative h-[260px]">
+          <div className="relative h-[220px]">
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
               <svg
                 aria-hidden="true"
@@ -473,7 +474,7 @@ function MobileScene({
             {AGENTS.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.label} className="flex h-[52px] items-center gap-2.5">
+                <div key={item.label} className="flex h-11 items-center gap-2.5">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl border-2 border-primary/40 bg-white text-primary">
                     <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
                   </span>
@@ -490,22 +491,23 @@ function MobileScene({
       <DownArrow />
 
       {/* Revenue claimed */}
-      <div className="rounded-2xl border border-[#E3E1DB] bg-white p-4">
+      <div className="rounded-2xl border border-[#E3E1DB] bg-white p-3.5">
         <p className="font-serif text-sm font-semibold text-[#22262E]">Revenue claimed</p>
         <p className="mt-0.5 text-xs leading-4 text-[#757B86]">from qualified leads</p>
-        <div className="mt-3 flex flex-col gap-2">
+        <div className="mt-2.5 flex flex-col gap-2">
           {REVENUE.map((item) => (
-            <PillRow key={item.label} item={item} />
+            <PillRow key={item.label} item={item} className="py-1.5" />
           ))}
         </div>
       </div>
 
-      <div className="mt-1 flex justify-center">
+      <div className="mt-1 flex w-full justify-center">
         <GetStartedButton
           ctaLabel={ctaLabel}
           ctaHref={ctaHref}
           onClick={onCtaClick}
           testId="button-bridge-get-started-mobile"
+          className="min-h-12 w-full max-w-[320px]"
         />
       </div>
     </div>

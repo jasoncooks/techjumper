@@ -57,25 +57,25 @@ export function PricingSection() {
     <section
       id="pricing"
       aria-label="Pricing"
-      className="relative scroll-mt-24 bg-background px-5 py-16 sm:px-6 sm:py-24"
+      className="relative scroll-mt-24 bg-background px-5 py-10 sm:px-6 sm:py-24"
     >
       <div className="mx-auto w-full max-w-7xl">
-        <header className="mb-10 text-center">
-          <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+        <header className="mb-8 text-center sm:mb-10">
+          <h2 className="font-serif text-[1.625rem] font-semibold leading-tight tracking-tight text-foreground sm:text-4xl sm:leading-10">
             Pricing
           </h2>
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-8">
           {pricingTiers.map((tier) => {
             return (
               <Card
                 key={tier.id}
-                className={cn('flex flex-col overflow-hidden', {
+                className={cn('flex flex-col gap-4 overflow-hidden py-4 sm:gap-6 sm:py-6', {
                   'border-primary shadow-md': tier.popular,
                 })}
               >
-                <CardHeader>
+                <CardHeader className="px-4 sm:px-6">
                   <div className="flex items-center justify-between gap-4">
                     <CardTitle className="text-xl font-bold lg:text-2xl">
                       {tier.name}
@@ -86,9 +86,11 @@ export function PricingSection() {
                       </Badge>
                     ) : null}
                   </div>
-                  <CardDescription>{tier.description}</CardDescription>
+                  <CardDescription className="text-[0.9375rem] sm:text-sm">
+                    {tier.description}
+                  </CardDescription>
                 </CardHeader>
-                <CardContent className="flex flex-1 flex-col">
+                <CardContent className="hidden flex-1 flex-col px-4 sm:flex sm:px-6">
                   <ul className="flex flex-col gap-3">
                     {tier.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2">
@@ -98,10 +100,10 @@ export function PricingSection() {
                     ))}
                   </ul>
                 </CardContent>
-                <CardFooter className="mt-6">
+                <CardFooter className="mt-4 px-4 sm:mt-6 sm:px-6">
                   <Button
                     asChild
-                    className="h-10 w-full gap-2 px-8"
+                    className="h-10 min-h-12 w-full gap-2 px-8 sm:min-h-10"
                     size="lg"
                     variant={tier.popular ? 'default' : 'outline'}
                   >
