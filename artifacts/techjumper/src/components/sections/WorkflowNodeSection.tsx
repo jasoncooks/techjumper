@@ -8,14 +8,6 @@ import {
 } from '@/components/ui/interactive-ai-agent-workflow-node-card';
 import type { NodeStatus } from '@/components/ui/interactive-ai-agent-workflow-node-card';
 
-/* ==========================================================================
-   Layout numbers for the canvas
-   ========================================================================== */
-
-const NODE_TOPS = [0, 64, 20]; // each node sits at a different height, so the lines have a gentle curve
-const PORT_Y = 36; // matches the default portOffset of the card
-const CANVAS_HEIGHT = 440;
-const CONNECTOR_WIDTH = 112;
 const DURATIONS = [1800, 2200, 1500]; // how long each step "runs", in milliseconds
 
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
@@ -35,31 +27,23 @@ function usePrefersReducedMotion(): boolean {
 }
 
 /* ==========================================================================
-   Connector: the line between two nodes. Data seems to flow along it while the step before it runs.
+   Connector: a short vertical line between two stacked nodes. Data seems to
+   flow down it while the step before it runs.
    ========================================================================== */
 
-function Connector({
-  fromTop,
-  toTop,
-  state,
-  animate,
-}: {
-  fromTop: number;
-  toTop: number;
-  state: NodeStatus;
-  animate: boolean;
-}) {
-  const y1 = fromTop + PORT_Y;
-  const y2 = toTop + PORT_Y;
-  const half = CONNECTOR_WIDTH / 2;
-  const path = `M 0 ${y1} C ${half} ${y1}, ${half} ${y2}, ${CONNECTOR_WIDTH} ${y2}`;
-
+function VerticalConnector({ state, animate }: { state: NodeStatus; animate: boolean }) {
   const color = state === 'error' ? '#DC2626' : state === 'idle' ? '#A8AEBB' : '#1E4FD6';
 
   return (
-    <svg width={CONNECTOR_WIDTH} height={CANVAS_HEIGHT} className="shrink-0" aria-hidden="true">
+    <svg
+      width={24}
+      height={40}
+      viewBox="0 0 24 40"
+      className="mx-auto my-1.5 shrink-0"
+      aria-hidden="true"
+    >
       <path
-        d={path}
+        d="M 12 0 C 12 14, 12 26, 12 40"
         fill="none"
         stroke={color}
         strokeWidth="2"
@@ -154,159 +138,115 @@ export function WorkflowAgents() {
         </button>
       </div>
 
-      <p className="mt-4 text-sm text-muted-foreground sm:hidden">Scroll the canvas sideways to see the whole workflow.</p>
-
-      {/* The canvas. It scrolls sideways on small screens, so the page itself never overflows. */}
-      <div
-        role="region"
-        aria-label="Workflow canvas"
-        tabIndex={0}
-        className="mt-6 max-w-full overflow-x-auto rounded-3xl border border-border bg-muted/40 p-6 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-10"
-      >
-        <div className="mx-auto flex w-max items-start" style={{ height: CANVAS_HEIGHT }}>
-          {/* Step 1 */}
-          <div style={{ marginTop: NODE_TOPS[0] }}>
-            <AgentNodeCard
-              className="w-80"
-              title="Intake"
-              subtitle="Takes in the new lead"
-              icon={<Inbox size={18} aria-hidden="true" />}
-              status={statuses[0]}
-              selected={selected === 0}
-              onSelect={() => setSelected(0)}
-              onRunNode={() => {
-                setEvent('Ran Intake on its own.');
-                void runStep(0);
-              }}
-              showInputPort={false}
-              outputLabel="Lead"
-              outputConnected
-              onOutputPortClick={() => setEvent('The lead passes to Follow up.')}
-              footer={statuses[0] === 'completed' ? 'Lead taken in' : 'Ready to run'}
-            >
-              <AgentNodeParams>
-                <AgentNodeParam label="Source" value="Call, form, or QR code" />
-                <AgentNodeParam label="Came in" value="Today" />
-                <AgentNodeParam label="Details" value="Name, phone, and what they need" />
-              </AgentNodeParams>
-              <div className="mt-3 space-y-2 border-t border-border pt-3">
-                <AgentNodeToggle
-                  label="Reply right away"
-                  checked={toggles.replyNow}
-                  onCheckedChange={(v) => setToggles((t) => ({ ...t, replyNow: v }))}
-                />
-                <AgentNodeToggle
-                  label="Save the lead"
-                  checked={toggles.saveLead}
-                  onCheckedChange={(v) => setToggles((t) => ({ ...t, saveLead: v }))}
-                />
-              </div>
-            </AgentNodeCard>
-          </div>
-
-          <Connector fromTop={NODE_TOPS[0]} toTop={NODE_TOPS[1]} state={statuses[0]} animate={animate} />
-
-          {/* Step 2 */}
-          <div style={{ marginTop: NODE_TOPS[1] }}>
-            <AgentNodeCard
-              className="w-80"
-              title="Follow up"
-              subtitle="Works the lead or the open estimate"
-              icon={<MessageSquare size={18} aria-hidden="true" />}
-              status={statuses[1]}
-              selected={selected === 1}
-              onSelect={() => setSelected(1)}
-              onRunNode={() => {
-                setEvent('Ran Follow up on its own.');
-                void runStep(1);
-              }}
-              inputLabel="Lead"
-              outputLabel="Reply"
-              inputConnected
-              outputConnected
-              onInputPortClick={() => setEvent('Follow up receives the lead from Intake.')}
-              footer={statuses[1] === 'completed' ? 'Follow up sent' : 'Waiting for the lead'}
-            >
-              <AgentNodeParams>
-                <AgentNodeParam label="List" value="Open leads and estimates" />
-                <AgentNodeParam label="Timing" value="Same day" />
-                <AgentNodeParam label="Offer" value="Two open times" />
-              </AgentNodeParams>
-              <div className="mt-3 border-t border-border pt-3">
-                <AgentNodeToggle
-                  label="Stop if they opt out"
-                  checked={toggles.optOut}
-                  onCheckedChange={(v) => setToggles((t) => ({ ...t, optOut: v }))}
-                />
-              </div>
-            </AgentNodeCard>
-          </div>
-
-          <Connector fromTop={NODE_TOPS[1]} toTop={NODE_TOPS[2]} state={statuses[1]} animate={animate} />
-
-          {/* Step 3 */}
-          <div style={{ marginTop: NODE_TOPS[2] }}>
-            <AgentNodeCard
-              className="w-80"
-              title="Booked"
-              subtitle="Puts the appointment on your calendar"
-              icon={<CalendarCheck size={18} aria-hidden="true" />}
-              status={statuses[2]}
-              selected={selected === 2}
-              onSelect={() => setSelected(2)}
-              onRunNode={() => {
-                setEvent('Ran Booked on its own.');
-                void runStep(2);
-              }}
-              inputLabel="Reply"
-              inputConnected
-              showOutputPort={false}
-              footer={statuses[2] === 'completed' ? 'Appointment booked' : 'Waiting for the reply'}
-            >
-              <AgentNodeParams>
-                <AgentNodeParam label="Calendar" value="Yours" />
-                <AgentNodeParam label="When" value="Thursday, 10:00 AM" />
-                <AgentNodeParam label="Notify" value="You get a heads up" />
-              </AgentNodeParams>
-              <div className="mt-3 border-t border-border pt-3">
-                <AgentNodeToggle
-                  label="Send a reminder"
-                  checked={toggles.reminder}
-                  onCheckedChange={(v) => setToggles((t) => ({ ...t, reminder: v }))}
-                />
-              </div>
-            </AgentNodeCard>
-          </div>
-        </div>
-      </div>
-
       <p
-        className="mt-5 rounded-lg border border-border bg-muted/50 px-3 py-2 text-xs text-muted-foreground"
+        className="mt-4 rounded-lg border border-border bg-muted/50 px-3 py-2 text-xs text-muted-foreground"
         role="status"
         aria-live="polite"
       >
         {event}
       </p>
-    </div>
-  );
-}
 
-export function WorkflowNodeSection() {
-  return (
-    <section
-      id="lead-agents"
-      aria-label="Three agents work every lead"
-      className="relative scroll-mt-24 bg-background px-5 py-16 sm:px-6 sm:py-24"
-    >
-      <div className="mx-auto w-full max-w-[1320px]">
-        <p className="text-sm font-medium text-muted-foreground">Three agents work every lead</p>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Intake, follow up, and booking, one after another.
-        </p>
-        <div className="mt-7">
-          <WorkflowAgents />
-        </div>
+      {/* The three nodes, stacked vertically. The column padding keeps the selected ring from being clipped. */}
+      <div className="mt-6 flex flex-col px-2">
+        <AgentNodeCard
+          className="w-full"
+          title="Intake"
+          subtitle="Takes in the new lead"
+          icon={<Inbox size={18} aria-hidden="true" />}
+          status={statuses[0]}
+          selected={selected === 0}
+          onSelect={() => setSelected(0)}
+          onRunNode={() => {
+            setEvent('Ran Intake on its own.');
+            void runStep(0);
+          }}
+          showInputPort={false}
+          showOutputPort={false}
+          footer={statuses[0] === 'completed' ? 'Lead taken in' : 'Ready to run'}
+        >
+          <AgentNodeParams>
+            <AgentNodeParam label="Source" value="Call, form, or QR code" />
+            <AgentNodeParam label="Came in" value="Today" />
+            <AgentNodeParam label="Details" value="Name, phone, and what they need" />
+          </AgentNodeParams>
+          <div className="mt-3 space-y-2 border-t border-border pt-3">
+            <AgentNodeToggle
+              label="Reply right away"
+              checked={toggles.replyNow}
+              onCheckedChange={(v) => setToggles((t) => ({ ...t, replyNow: v }))}
+            />
+            <AgentNodeToggle
+              label="Save the lead"
+              checked={toggles.saveLead}
+              onCheckedChange={(v) => setToggles((t) => ({ ...t, saveLead: v }))}
+            />
+          </div>
+        </AgentNodeCard>
+
+        <VerticalConnector state={statuses[0]} animate={animate} />
+
+        <AgentNodeCard
+          className="w-full"
+          title="Follow up"
+          subtitle="Works the lead or the open estimate"
+          icon={<MessageSquare size={18} aria-hidden="true" />}
+          status={statuses[1]}
+          selected={selected === 1}
+          onSelect={() => setSelected(1)}
+          onRunNode={() => {
+            setEvent('Ran Follow up on its own.');
+            void runStep(1);
+          }}
+          showInputPort={false}
+          showOutputPort={false}
+          footer={statuses[1] === 'completed' ? 'Follow up sent' : 'Waiting for the lead'}
+        >
+          <AgentNodeParams>
+            <AgentNodeParam label="List" value="Open leads and estimates" />
+            <AgentNodeParam label="Timing" value="Same day" />
+            <AgentNodeParam label="Offer" value="Two open times" />
+          </AgentNodeParams>
+          <div className="mt-3 border-t border-border pt-3">
+            <AgentNodeToggle
+              label="Stop if they opt out"
+              checked={toggles.optOut}
+              onCheckedChange={(v) => setToggles((t) => ({ ...t, optOut: v }))}
+            />
+          </div>
+        </AgentNodeCard>
+
+        <VerticalConnector state={statuses[1]} animate={animate} />
+
+        <AgentNodeCard
+          className="w-full"
+          title="Booked"
+          subtitle="Puts the appointment on your calendar"
+          icon={<CalendarCheck size={18} aria-hidden="true" />}
+          status={statuses[2]}
+          selected={selected === 2}
+          onSelect={() => setSelected(2)}
+          onRunNode={() => {
+            setEvent('Ran Booked on its own.');
+            void runStep(2);
+          }}
+          showInputPort={false}
+          showOutputPort={false}
+          footer={statuses[2] === 'completed' ? 'Appointment booked' : 'Waiting for the reply'}
+        >
+          <AgentNodeParams>
+            <AgentNodeParam label="Calendar" value="Yours" />
+            <AgentNodeParam label="When" value="Thursday, 10:00 AM" />
+            <AgentNodeParam label="Notify" value="You get a heads up" />
+          </AgentNodeParams>
+          <div className="mt-3 border-t border-border pt-3">
+            <AgentNodeToggle
+              label="Send a reminder"
+              checked={toggles.reminder}
+              onCheckedChange={(v) => setToggles((t) => ({ ...t, reminder: v }))}
+            />
+          </div>
+        </AgentNodeCard>
       </div>
-    </section>
+    </div>
   );
 }

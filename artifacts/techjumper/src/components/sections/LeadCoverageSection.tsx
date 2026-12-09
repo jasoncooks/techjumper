@@ -8,10 +8,18 @@ export function LeadCoverageSection() {
       aria-label="Every lead gets sorted, worked, and covered"
       className="relative scroll-mt-24 bg-background px-5 py-16 sm:px-6 sm:py-24"
     >
-      <div className="mx-auto flex w-full max-w-[1320px] flex-col">
-        <LeadBeamDiagram />
+      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-14">
+        <div className="min-w-0 lg:sticky lg:top-24">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Every lead gets sorted, worked, and covered
+          </h2>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Calls, forms, and old estimates all come into one agent system. Nothing sits untouched.
+          </p>
+          <LeadBeamDiagram />
+        </div>
 
-        <div className="mt-14 border-t border-border pt-10">
+        <div className="min-w-0 border-t border-border pt-8 lg:border-t-0 lg:pt-0">
           <p className="text-lg font-medium tracking-tight text-foreground">
             Three agents work every lead
           </p>
