@@ -1,7 +1,7 @@
 import { CalendarCheck, FileText, RefreshCw } from 'lucide-react';
 import { Component, type WorkflowStep } from '@/components/ui/agency-pipeline-hero';
 
-const workflowSteps: WorkflowStep[] = [
+export const workflowSteps: WorkflowStep[] = [
   {
     id: 'estimates',
     label: 'Old estimates',
@@ -36,18 +36,17 @@ export function TechJumperHero() {
   return (
     <Component
       badge="TechJumper · Estimate recovery for contractors"
-      title="Your unsold estimates get worked. [[You pay when an appointment books.]]"
-      subtitle="TechJumper's lead gen agents go back through the estimates you already sent, follow up with each homeowner, and keep at it until an appointment lands on your calendar. Your crew keeps doing the work. We work the list."
+      title="The window between lead and conversion has never been [[more of an opportunity]]."
+      subtitle="Our custom agent system covers 100% of the leads on hand."
       primaryCtaLabel="Book a discovery call"
       primaryCtaHref="#get-started"
-      secondaryCtaLabel="Run the demo"
+      secondaryCtaLabel="See how it works"
+      secondaryCtaHref="#how-it-works"
       metrics={[
         { value: 'Booked', label: 'you pay when an appointment books' },
         { value: 'Unsold', label: 'estimates you already sent, worked again' },
         { value: 'Calendar', label: 'appointments land on yours' },
       ]}
-      pipelineTitle="Estimate recovery pipeline"
-      workflowSteps={workflowSteps}
     />
   );
 }
