@@ -1,7 +1,8 @@
 import * as React from "react";
 import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useReducedMotion } from "framer-motion";
-import { Activity, ArrowRight, Check, Play, RotateCcw, Sparkles } from "lucide-react";
+import { Activity, Check, Play, RotateCcw, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { GlowBridge } from "@/components/ui/bridge/glow-bridge";
 
 
 
@@ -28,12 +29,16 @@ export interface ComponentProps {
   /** Wrap a phrase in [[double brackets]] to give it the highlight colour. */
   title: string;
   subtitle: string;
-  primaryCtaLabel: string;
+  primaryCtaLabel?: string;
   secondaryCtaLabel?: string;
-  /** Where the primary CTA points. Defaults to the booking section. */
+  /** Kept for compatibility. The hero CTA row has been replaced by the bridge button. */
   primaryCtaHref?: string;
-  /** Where the secondary CTA points. Defaults to the how it works section. */
+  /** Kept for compatibility. The hero CTA row has been replaced by the bridge button. */
   secondaryCtaHref?: string;
+  /** Label on the Get Started button inside the bridge illustration. */
+  bridgeCtaLabel?: string;
+  /** Where that button points. Defaults to the booking section. */
+  bridgeCtaHref?: string;
   metrics?: Metric[];
   className?: string;
 }
@@ -362,11 +367,9 @@ export function Component({
   badge,
   title,
   subtitle,
-  primaryCtaLabel,
-  secondaryCtaLabel,
-  primaryCtaHref = "#get-started",
-  secondaryCtaHref = "#how-it-works",
   metrics,
+  bridgeCtaLabel = "Get Started",
+  bridgeCtaHref = "#get-started",
   className,
 }: ComponentProps) {
   const reduced = !!useReducedMotion();
@@ -384,43 +387,29 @@ export function Component({
         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_80%_60%_at_60%_30%,black,transparent)]" />
       </div>
 
-      <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-16 sm:px-8 sm:py-24">
         <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium shadow-sm">
           <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
           {badge}
         </motion.span>
 
-        <motion.h1 {...rise(0.08)} className="mt-6 font-serif text-[2.5rem] font-semibold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl">
+        <motion.h1 {...rise(0.08)} className="mx-auto mt-6 max-w-3xl text-center font-serif text-[2.5rem] font-semibold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl">
           {renderTitle(title)}
         </motion.h1>
 
-        <motion.p {...rise(0.16)} className="mt-8 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+        <motion.p {...rise(0.16)} className="mx-auto mt-8 max-w-3xl text-center text-base leading-7 text-muted-foreground sm:text-lg">
           {subtitle}
         </motion.p>
 
-        <motion.div {...rise(0.24)} className="mt-10 flex flex-wrap items-center gap-3">
-          <a
-            href={primaryCtaHref}
-            className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            {primaryCtaLabel}
-            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-          </a>
-          {secondaryCtaLabel && (
-            <a
-              href={secondaryCtaHref}
-              className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {secondaryCtaLabel}
-            </a>
-          )}
+        <motion.div {...rise(0.24)} className="mt-12 w-full max-w-[1000px]">
+          <GlowBridge ctaLabel={bridgeCtaLabel} ctaHref={bridgeCtaHref} />
         </motion.div>
 
         {/* Key numbers, shown only when metrics are passed in. */}
         {metrics && metrics.length > 0 ? (
-          <motion.dl {...rise(0.32)} className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card/70 backdrop-blur">
+          <motion.dl {...rise(0.32)} className="mx-auto mt-10 grid w-full max-w-xl grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card/70 backdrop-blur">
             {metrics.map((m) => (
-              <div key={m.label} className="px-3 py-4 text-center sm:px-5 sm:text-left">
+              <div key={m.label} className="px-3 py-4 text-center sm:px-5">
                 <dt className="sr-only">{m.label}</dt>
                 <dd className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">{m.value}</dd>
                 <p className="mt-1 text-xs leading-4 text-muted-foreground" aria-hidden="true">
