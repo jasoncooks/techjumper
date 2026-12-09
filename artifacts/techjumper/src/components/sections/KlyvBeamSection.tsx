@@ -30,40 +30,31 @@ export function LeadBeamDiagram() {
   const booked = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="w-full max-w-3xl">
-      <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-        Every lead gets sorted, worked, and covered
-      </h2>
-      <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-        Calls, forms, and old estimates all come into one agent system. Nothing sits untouched.
-      </p>
-
-      <div
-        ref={container}
-        className={cn(
-          'relative mt-7 flex w-full items-center justify-between gap-4 overflow-hidden rounded-2xl border border-border bg-card p-6',
-          'sm:gap-6 sm:p-8',
-        )}
-      >
-        <div className="flex flex-col gap-8">
-          <BeamNode nodeRef={calls} icon={Phone} label="Calls" />
-          <BeamNode nodeRef={forms} icon={ClipboardList} label="Forms" />
-          <BeamNode nodeRef={estimates} icon={FileText} label="Estimates" />
-        </div>
-
-        <BeamNode nodeRef={agents} icon={Bot} label="Agents" />
-
-        <div className="flex flex-col gap-8">
-          <BeamNode nodeRef={followed} icon={MessageSquare} label="Followed up" />
-          <BeamNode nodeRef={booked} icon={CalendarCheck} label="Booked" />
-        </div>
-
-        <AnimatedBeam containerRef={container} fromRef={calls} toRef={agents} curvature={-34} duration={2.6} />
-        <AnimatedBeam containerRef={container} fromRef={forms} toRef={agents} curvature={0} duration={2.6} delay={0.5} />
-        <AnimatedBeam containerRef={container} fromRef={estimates} toRef={agents} curvature={34} duration={2.6} delay={1} />
-        <AnimatedBeam containerRef={container} fromRef={agents} toRef={followed} curvature={-28} duration={2.2} delay={0.8} />
-        <AnimatedBeam containerRef={container} fromRef={agents} toRef={booked} curvature={28} duration={2.2} delay={1.4} />
+    <div
+      ref={container}
+      className={cn(
+        'relative mt-7 flex w-full items-center justify-between gap-4 overflow-hidden rounded-2xl border border-border bg-card p-6',
+        'sm:gap-6 sm:p-8',
+      )}
+    >
+      <div className="flex flex-col gap-8">
+        <BeamNode nodeRef={calls} icon={Phone} label="Calls" />
+        <BeamNode nodeRef={forms} icon={ClipboardList} label="Forms" />
+        <BeamNode nodeRef={estimates} icon={FileText} label="Estimates" />
       </div>
+
+      <BeamNode nodeRef={agents} icon={Bot} label="Agents" />
+
+      <div className="flex flex-col gap-8">
+        <BeamNode nodeRef={followed} icon={MessageSquare} label="Followed up" />
+        <BeamNode nodeRef={booked} icon={CalendarCheck} label="Booked" />
+      </div>
+
+      <AnimatedBeam containerRef={container} fromRef={calls} toRef={agents} curvature={-34} duration={2.6} />
+      <AnimatedBeam containerRef={container} fromRef={forms} toRef={agents} curvature={0} duration={2.6} delay={0.5} />
+      <AnimatedBeam containerRef={container} fromRef={estimates} toRef={agents} curvature={34} duration={2.6} delay={1} />
+      <AnimatedBeam containerRef={container} fromRef={agents} toRef={followed} curvature={-28} duration={2.2} delay={0.8} />
+      <AnimatedBeam containerRef={container} fromRef={agents} toRef={booked} curvature={28} duration={2.2} delay={1.4} />
     </div>
   );
 }
