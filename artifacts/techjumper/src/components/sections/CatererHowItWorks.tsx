@@ -25,32 +25,38 @@ export function CatererHowItWorks() {
   return (
     <section
       aria-label="How it works"
-      className="bg-background px-5 py-10 sm:px-6 sm:py-16"
+      className="bg-background px-5 py-14 sm:px-6 sm:py-24"
     >
       <div className="mx-auto w-full max-w-5xl">
-        <h2 className="text-center font-serif text-[1.625rem] font-semibold leading-tight tracking-tight text-balance text-foreground sm:text-4xl sm:leading-10">
-          How it works
-        </h2>
+        <div className="text-center">
+          <span className="tj-eyebrow">
+            <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+            The process
+          </span>
+          <h2 className="mt-5 text-balance font-serif text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-5xl sm:leading-[1.05]">
+            How it works
+          </h2>
+        </div>
 
-        <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-3">
           {steps.map((step) => {
             const Icon = step.icon;
 
             return (
               <div
                 key={step.number}
-                className="rounded-2xl border border-border bg-card p-5 sm:p-6"
+                className="tj-card flex h-full flex-col rounded-2xl p-6 sm:p-8"
               >
-                <div className="flex items-center gap-3">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary font-serif text-sm font-semibold text-primary-foreground">
                     {step.number}
                   </span>
-                  <Icon className="size-5 text-primary" aria-hidden="true" />
+                  <Icon className="size-6 text-primary" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-base font-semibold tracking-tight text-foreground">
+                <h3 className="mt-8 text-lg font-semibold tracking-tight text-foreground">
                   {step.title}
                 </h3>
-                <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground sm:text-sm">
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground sm:text-sm">
                   {step.description}
                 </p>
               </div>

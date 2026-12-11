@@ -61,7 +61,7 @@ export function RoiSection() {
           <Badge variant="secondary" className="h-7 px-3 text-primary">
             Calculate your ROI
           </Badge>
-          <h2 className="max-w-xl text-[1.5rem] font-semibold leading-tight tracking-tight text-balance text-foreground sm:text-4xl sm:leading-10">
+          <h2 className="max-w-xl text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-balance text-foreground sm:text-4xl sm:leading-[1.05]">
             See what recovered leads are worth
           </h2>
         </div>

@@ -61,7 +61,7 @@ export function PricingSection() {
     >
       <div className="mx-auto w-full max-w-7xl">
         <header className="mb-8 text-center sm:mb-10">
-          <h2 className="font-serif text-[1.625rem] font-semibold leading-tight tracking-tight text-foreground sm:text-4xl sm:leading-10">
+          <h2 className="font-serif text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-4xl sm:leading-[1.05]">
             Pricing
           </h2>
         </header>

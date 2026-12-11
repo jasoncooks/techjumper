@@ -10,7 +10,7 @@ export function LeadCoverageSection() {
     >
       <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-14">
         <div className="min-w-0 lg:sticky lg:top-24">
-          <h2 className="text-balance font-serif text-[26px] font-semibold leading-tight tracking-tight text-foreground sm:text-wrap sm:text-3xl sm:leading-9">
+          <h2 className="text-balance font-serif text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-4xl sm:leading-[1.05]">
             Every lead gets sorted, worked, and covered
           </h2>
           <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">

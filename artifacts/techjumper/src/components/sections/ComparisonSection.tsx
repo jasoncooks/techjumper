@@ -45,7 +45,7 @@ export function ComparisonSection() {
           transition={{ duration: 0.4 }}
           className="text-center"
         >
-          <h2 className="font-serif text-[1.625rem] font-semibold leading-tight tracking-tight text-balance text-foreground sm:text-4xl sm:leading-10 sm:[text-wrap:wrap]">
+          <h2 className="font-serif text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-balance text-foreground sm:text-5xl sm:leading-[1.05] sm:[text-wrap:wrap]">
             What if winning a customer cost half as much?
           </h2>
           <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground sm:mt-3 sm:text-base">

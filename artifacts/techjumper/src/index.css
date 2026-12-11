@@ -189,6 +189,100 @@ html {
     background-image: none;
     box-shadow: 0 12px 32px hsl(220 20% 10% / 0.08);
   }
+
+  /* Flat dot pattern for heroes, drawn from the existing border colour. */
+  .tj-dot-bg {
+    background-image: radial-gradient(hsl(var(--border) / 0.9) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center top;
+  }
+
+  .tj-dot-fade {
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 30%, #000 15%, transparent 80%);
+    mask-image: radial-gradient(ellipse 75% 75% at 50% 30%, #000 15%, transparent 80%);
+  }
+
+  /* Crisp flat card with a quiet edge. */
+  .tj-card {
+    border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--card));
+    box-shadow: 0 1px 2px hsl(220 20% 10% / 0.05);
+  }
+
+  /* Tightened uppercase eyebrow label. */
+  .tj-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 9999px;
+    background-color: hsl(var(--card));
+    padding: 0.35rem 0.7rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Strong solid buttons with clear hover and focus states. */
+  .tj-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      box-shadow 160ms ease,
+      transform 160ms ease;
+  }
+
+  .tj-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+  }
+
+  .tj-btn-primary {
+    background-color: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .tj-btn-primary:hover {
+    background-color: var(--primary-border);
+    border-color: var(--primary-border);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px hsl(var(--primary) / 0.18);
+  }
+
+  .tj-btn-secondary {
+    background-color: hsl(var(--card));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+
+  .tj-btn-secondary:hover {
+    background-color: hsl(var(--accent));
+    border-color: hsl(var(--accent-border));
+    color: hsl(var(--accent-foreground));
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tj-btn:hover {
+      transform: none;
+    }
+  }
 }
 
 /* Custom scrollbar */

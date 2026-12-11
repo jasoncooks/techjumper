@@ -16,7 +16,7 @@ export default function Leads() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-background selection:bg-primary/20 selection:text-primary">
+    <div className="tj-page relative min-h-screen bg-background selection:bg-primary/20 selection:text-primary">
       <SiteNav />
       <main id="main-content">
         <CatererLeadsHero />
