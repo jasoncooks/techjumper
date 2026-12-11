@@ -1,29 +1,11 @@
 import { useEffect } from 'react';
 
-import { SiteNav } from '@/components/layout/SiteNav';
-import { ComparisonSection } from '@/components/sections/ComparisonSection';
-import { GetStarted } from '@/components/sections/GetStarted';
-import { LeadCoverageSection } from '@/components/sections/LeadCoverageSection';
-import { PricingSection } from '@/components/sections/PricingSection';
-import { RoiSection } from '@/components/sections/RoiSection';
-import { TechJumperHero } from '@/components/sections/TechJumperHero';
+import VoiceLeadsLanding from '@/components/leads/voice/voice-landing';
 
 export default function Leads() {
   useEffect(() => {
     document.title = 'TechJumper | Leads';
   }, []);
 
-  return (
-    <div className="relative min-h-screen bg-background selection:bg-primary/20 selection:text-primary">
-      <SiteNav />
-      <main id="main-content">
-        <TechJumperHero />
-        <ComparisonSection />
-        <LeadCoverageSection />
-        <RoiSection />
-        <PricingSection />
-        <GetStarted />
-      </main>
-    </div>
-  );
+  return <VoiceLeadsLanding />;
 }
