@@ -105,7 +105,7 @@ export function WhatWeCanDo({ onSelectOutcome }: WhatWeCanDoProps) {
         <Reveal className="mx-auto max-w-2xl text-center">
           <Badge
             variant="outline"
-            className="rounded-full bg-card px-3.5 py-1 text-xs font-medium text-primary"
+            className="rounded-full bg-card px-3.5 py-1 text-xs font-medium text-primary-text"
           >
             What we can do
           </Badge>
@@ -132,7 +132,7 @@ export function WhatWeCanDo({ onSelectOutcome }: WhatWeCanDoProps) {
                 {industry}
               </li>
             ))}
-            <li className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+            <li className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary-text">
               and yours
             </li>
           </ul>
@@ -149,7 +149,7 @@ export function WhatWeCanDo({ onSelectOutcome }: WhatWeCanDoProps) {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
+                      <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary-text">
                         <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
                       </span>
                       <button
@@ -157,7 +157,7 @@ export function WhatWeCanDo({ onSelectOutcome }: WhatWeCanDoProps) {
                         onClick={() => onSelectOutcome(service.outcomeId)}
                         aria-label={`Work on this: ${service.title}`}
                         data-testid={`button-pick-service-${service.id}`}
-                        className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                        className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:bg-primary/10 hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                       >
                         <span>Work on this</span>
                         <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -173,7 +173,7 @@ export function WhatWeCanDo({ onSelectOutcome }: WhatWeCanDoProps) {
                   </div>
 
                   <div className="mt-5 border-t border-border/70 pt-3.5">
-                    <p className="text-xs font-medium text-primary">{service.example}</p>
+                    <p className="text-xs font-medium text-primary-text">{service.example}</p>
                   </div>
                 </div>
               </Reveal>
@@ -184,7 +184,7 @@ export function WhatWeCanDo({ onSelectOutcome }: WhatWeCanDoProps) {
         <Reveal delay={0.1} className="mt-10">
           <div className="metal-card flex flex-col items-start justify-between gap-5 rounded-3xl border border-primary/25 p-6 sm:flex-row sm:items-center sm:p-7">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
+              <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-primary/15 text-primary-text">
                 <Sparkles className="size-4" aria-hidden="true" />
               </span>
               <div>

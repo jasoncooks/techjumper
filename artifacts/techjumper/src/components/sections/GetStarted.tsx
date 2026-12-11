@@ -17,7 +17,7 @@ export function GetStarted() {
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-muted-foreground sm:mt-5 sm:text-xs">
             <span className="inline-flex items-center gap-1.5">
-              <Check className="size-3.5 text-primary" aria-hidden="true" />
+              <Check className="size-3.5 text-primary-text" aria-hidden="true" />
               Free discovery call
             </span>
           </div>

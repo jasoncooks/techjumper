@@ -49,10 +49,7 @@ export function Navbar() {
           aria-label="TechJumper home"
           className="flex items-center gap-2.5 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          <span className="metal-primary h-2.5 w-2.5 rounded-[2px]" aria-hidden="true" />
-          <span className="font-serif text-base font-bold tracking-tight text-foreground">
-            TECHJUMPER
-          </span>
+          <img src="/techjumper-wordmark-dark.png" alt="TechJumper" className="h-8 w-auto" />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">

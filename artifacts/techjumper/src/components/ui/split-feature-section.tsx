@@ -66,7 +66,7 @@ export function SplitFeatureSection({
           <ul className="flex h-full flex-col justify-center gap-4 sm:gap-5">
             {points.map((point) => (
               <li key={point} className="flex items-start gap-3">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-primary sm:size-6">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-primary-text sm:size-6">
                   <Check className="size-3.5 sm:size-3.5" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 <span className="text-[15px] leading-relaxed text-foreground sm:text-base">

@@ -82,7 +82,7 @@ function renderTitle(title: string) {
       part.startsWith("[[") && part.endsWith("]]") ? (
         <span
           key={i}
-          className="text-primary"
+          className="text-primary-text"
         >
           {part.slice(2, -2)}
         </span>
@@ -147,7 +147,7 @@ function Node({ step, status, reduced }: { step: WorkflowStep; status: NodeStatu
             "relative grid size-full place-items-center rounded-2xl border transition-colors duration-300 [&>svg]:size-6",
             status === "pending" && "border-border bg-muted text-muted-foreground",
             status === "active" && "border-primary bg-primary text-primary-foreground",
-            status === "done" && "border-primary/40 bg-primary/10 text-primary"
+            status === "done" && "border-primary/40 bg-primary/10 text-primary-text"
           )}
         >
           {step.icon}
@@ -277,7 +277,7 @@ export function PipelineDemo({
         {/* Card header */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary-text">
               <Activity className="size-4" aria-hidden="true" />
             </span>
             <h2 className="truncate font-serif text-sm font-semibold">{pipelineTitle}</h2>
@@ -287,7 +287,7 @@ export function PipelineDemo({
             className={cn(
               "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium sm:text-[11px]",
               runState === "running" && "border-amber-500/40 bg-amber-500/10 text-amber-700",
-              runState === "complete" && "border-primary/30 bg-primary/10 text-primary",
+              runState === "complete" && "border-primary/30 bg-primary/10 text-primary-text",
               runState === "idle" && "border-border bg-muted text-muted-foreground"
             )}
           >
@@ -333,7 +333,7 @@ export function PipelineDemo({
                   className="flex gap-2"
                 >
                   <span className="shrink-0 tabular-nums text-muted-foreground">+{seconds(entry.time)}</span>
-                  <span className={cn("shrink-0 font-semibold", entry.step === "system" ? "text-muted-foreground" : "text-primary")}>{entry.step}</span>
+                  <span className={cn("shrink-0 font-semibold", entry.step === "system" ? "text-muted-foreground" : "text-primary-text")}>{entry.step}</span>
                   <span className="min-w-0 text-foreground/90">{entry.text}</span>
                 </motion.p>
               ))}
@@ -389,7 +389,7 @@ export function Component({
 
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-10 sm:px-8 sm:py-24">
         <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium shadow-sm">
-          <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
+          <Sparkles className="size-3.5 text-primary-text" aria-hidden="true" />
           {badge}
         </motion.span>
 

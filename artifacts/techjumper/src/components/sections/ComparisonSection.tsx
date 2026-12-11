@@ -90,7 +90,7 @@ export function ComparisonSection() {
             transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.16 }}
             className="rounded-2xl border border-primary/30 bg-card p-4 sm:p-8"
           >
-            <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary-text">
               2027
             </span>
             <ul className="mt-4 space-y-2.5 sm:mt-6 sm:space-y-4">

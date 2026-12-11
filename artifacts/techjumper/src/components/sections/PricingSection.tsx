@@ -94,7 +94,7 @@ export function PricingSection() {
                   <ul className="flex flex-col gap-3">
                     {tier.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2">
-                        <Check className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                        <Check className="size-4 shrink-0 text-primary-text" aria-hidden="true" />
                         <span className="text-sm text-muted-foreground">{feature}</span>
                       </li>
                     ))}

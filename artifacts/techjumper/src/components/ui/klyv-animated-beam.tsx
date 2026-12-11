@@ -83,7 +83,7 @@ export function AnimatedBeam({
   pathColor = 'hsl(220 13% 88%)',
   pathWidth = 1.75,
   pathOpacity = 1,
-  beamColor = '#1E4FD6',
+  beamColor = '#22c55e',
   beamLength = 46,
   paused = false,
   vertical = false,

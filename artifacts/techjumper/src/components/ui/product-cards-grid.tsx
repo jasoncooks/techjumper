@@ -39,7 +39,7 @@ export function ProductCardsGrid({ items, className }: ProductCardsGridProps) {
             className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-6"
           >
             <div>
-              <span className="grid size-10 place-items-center rounded-xl bg-accent text-primary [&>svg]:size-4 sm:size-11 sm:[&>svg]:size-5">
+              <span className="grid size-10 place-items-center rounded-xl bg-accent text-primary-text [&>svg]:size-4 sm:size-11 sm:[&>svg]:size-5">
                 {item.icon}
               </span>
               <h3 className="mt-4 font-serif text-lg font-semibold text-card-foreground sm:mt-5">
@@ -50,7 +50,7 @@ export function ProductCardsGrid({ items, className }: ProductCardsGridProps) {
               </p>
             </div>
 
-            <span className="mt-5 inline-flex min-h-11 items-center gap-1 text-[15px] font-medium text-primary sm:mt-6 sm:min-h-0 sm:text-sm">
+            <span className="mt-5 inline-flex min-h-11 items-center gap-1 text-[15px] font-medium text-primary-text sm:mt-6 sm:min-h-0 sm:text-sm">
               View {item.title}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </span>

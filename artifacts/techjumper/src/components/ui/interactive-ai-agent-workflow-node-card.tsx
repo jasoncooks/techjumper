@@ -66,7 +66,7 @@ const STATUS_STYLES: Record<NodeStatus, { label: string; chip: string; border: s
   },
   running: {
     label: 'Running',
-    chip: 'bg-primary/10 text-primary',
+    chip: 'bg-primary/10 text-primary-text',
     border: 'border-primary/40',
   },
   completed: {

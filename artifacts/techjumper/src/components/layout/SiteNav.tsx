@@ -18,10 +18,7 @@ export function SiteNav() {
           aria-label="TechJumper home"
           className="flex min-h-11 items-center gap-2.5 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:min-h-0"
         >
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-primary" aria-hidden="true" />
-          <span className="font-serif text-base font-bold tracking-tight text-foreground">
-            TECHJUMPER
-          </span>
+          <img src="/techjumper-wordmark-dark.png" alt="TechJumper" className="h-8 w-auto" />
         </Link>
 
         <nav aria-label="Primary" className="flex items-center gap-1">

@@ -45,7 +45,7 @@ export function HowItWorks() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <Badge
             variant="outline"
-            className="rounded-full bg-card px-3.5 py-1 text-xs font-medium text-primary"
+            className="rounded-full bg-card px-3.5 py-1 text-xs font-medium text-primary-text"
           >
             How it works
           </Badge>
@@ -71,7 +71,7 @@ export function HowItWorks() {
                   className="metal-card flex h-full flex-col rounded-2xl border border-border p-6"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
+                    <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary-text">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -82,7 +82,7 @@ export function HowItWorks() {
                     {step.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-                  <p className="mt-auto border-t border-border/70 pt-3.5 text-xs font-medium text-primary">
+                  <p className="mt-auto border-t border-border/70 pt-3.5 text-xs font-medium text-primary-text">
                     {step.note}
                   </p>
                 </div>
@@ -101,7 +101,7 @@ export function HowItWorks() {
                 <ShieldCheck className="size-6" aria-hidden="true" />
               </span>
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                <span className="text-xs font-semibold uppercase tracking-wider text-primary-text">
                   Our promise
                 </span>
                 <h3 className="mt-1 font-serif text-xl font-semibold text-foreground sm:text-2xl">
