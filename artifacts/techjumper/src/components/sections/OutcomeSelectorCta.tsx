@@ -59,7 +59,7 @@ export function OutcomeSelectorCta() {
               aria-live="polite"
               className="flex flex-col items-center px-1 py-4 text-center sm:py-6"
             >
-              <div className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary">
+              <div className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary-text">
                 <CheckCircle2 className="size-6" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-balance font-serif text-2xl font-semibold text-foreground sm:text-wrap">
@@ -69,7 +69,7 @@ export function OutcomeSelectorCta() {
                 This form does not send your request yet. Email us at{' '}
                 <a
                   href={mailtoHref}
-                  className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                  className="font-medium text-primary-text underline underline-offset-4 hover:text-primary-text/80"
                 >
                   partners@techjumper.com
                 </a>{' '}
@@ -79,7 +79,7 @@ export function OutcomeSelectorCta() {
                 <a
                   href={mailtoHref}
                   data-testid="link-mailto-details"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 text-xs font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:min-h-0 sm:px-0"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 text-xs font-medium text-primary-text underline underline-offset-4 hover:text-primary-text/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:min-h-0 sm:px-0"
                 >
                   Send extra details via email
                   <ArrowRight className="size-3.5" aria-hidden="true" />

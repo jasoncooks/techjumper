@@ -27,6 +27,7 @@ html {
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-primary-border: var(--primary-border);
+  --color-primary-text: hsl(var(--primary-text));
 
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
@@ -57,7 +58,7 @@ html {
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Flat light theme: paper white surfaces, ink text, one solid deep blue accent. */
+/* Flat Ocean Breeze theme: soft blue surfaces, ink text, one solid green accent. */
 :root {
   color-scheme: light;
 
@@ -69,58 +70,74 @@ html {
   --elevate-1: rgba(22, 24, 29, 0.03);
   --elevate-2: rgba(22, 24, 29, 0.06);
 
-  --background: 60 11% 97%;
-  --foreground: 225 14% 10%;
-  --border: 220 13% 88%;
-  --card: 0 0% 100%;
-  --card-foreground: 225 14% 10%;
-  --card-border: 220 13% 88%;
-
+  --background: 208 100% 97%;        /* #f0f8ff */
+  --foreground: 217 19% 27%;         /* #374151 */
+  --border: 220 13% 91%;             /* #e5e7eb */
+  --card: 0 0% 100%;                 /* #ffffff */
+  --card-foreground: 217 19% 27%;
+  --card-border: 220 13% 91%;
   --popover: 0 0% 100%;
-  --popover-foreground: 225 14% 10%;
-  --popover-border: 220 13% 88%;
-
-  --primary: 223 75% 48%;
+  --popover-foreground: 217 19% 27%;
+  --popover-border: 220 13% 91%;
+  --primary: 142 71% 45%;            /* #22c55e */
   --primary-foreground: 0 0% 100%;
-  --primary-border: hsl(223 75% 40%);
-
-  --secondary: 220 14% 94%;
-  --secondary-foreground: 225 14% 10%;
-  --secondary-border: hsl(220 13% 86%);
-
-  --muted: 220 14% 95%;
-  --muted-foreground: 220 9% 40%;
-  --muted-border: hsl(220 13% 87%);
-
-  --warm: 223 75% 48%;
+  --primary-border: hsl(142 71% 39%);
+  --secondary: 204 94% 94%;          /* #e0f2fe */
+  --secondary-foreground: 217 19% 27%;
+  --secondary-border: hsl(220 13% 91%);
+  --muted: 220 14% 96%;              /* #f3f4f6 */
+  --muted-foreground: 220 9% 46%;    /* #6b7280 */
+  --muted-border: hsl(220 13% 91%);
+  --warm: 142 71% 45%;
   --warm-foreground: 0 0% 100%;
-
-  --accent: 223 80% 96%;
-  --accent-foreground: 223 75% 40%;
-  --accent-border: hsl(223 70% 88%);
-
-  --destructive: 0 72% 47%;
+  --accent: 149 80% 90%;             /* #d1fae5 */
+  --accent-foreground: 142 72% 29%;  /* #15803d, darker green for readable text on accent */
+  --accent-border: hsl(149 50% 82%);
+  --destructive: 0 84% 60%;          /* #ef4444 */
   --destructive-foreground: 0 0% 100%;
-  --destructive-border: hsl(0 60% 38%);
-
-  --input: 220 13% 88%;
-  --ring: 223 75% 48%;
+  --destructive-border: hsl(0 72% 51%);
+  --input: 220 13% 91%;
+  --ring: 142 71% 45%;
+  --primary-text: 142 72% 29%;   /* #15803d */
 
   --app-font-sans: 'Satoshi', sans-serif;
   --app-font-serif: 'Cabinet Grotesk', sans-serif;
   --app-font-mono: Menlo, monospace;
-  --radius: 0.25rem;
+  --radius: 0.5rem;
 }
 
-/* Flat green accent for the TechJumper homepage. Only the accent tokens change. */
-.theme-green {
-  --primary: 152 60% 32%;
-  --primary-foreground: 0 0% 100%;
-  --primary-border: hsl(152 60% 26%);
-  --accent: 150 45% 95%;
-  --accent-foreground: 152 60% 26%;
-  --accent-border: hsl(150 35% 86%);
-  --ring: 152 60% 32%;
+.dark {
+  color-scheme: dark;
+
+  --background: 222 47% 11%;
+  --foreground: 216 12% 84%;
+  --border: 215 14% 34%;
+  --card: 217 33% 17%;
+  --card-foreground: 216 12% 84%;
+  --card-border: 215 14% 34%;
+  --popover: 217 33% 17%;
+  --popover-foreground: 216 12% 84%;
+  --popover-border: 215 14% 34%;
+  --primary: 158 64% 52%;
+  --primary-foreground: 222 47% 11%;
+  --primary-border: hsl(158 64% 46%);
+  --secondary: 218 23% 23%;
+  --secondary-foreground: 216 12% 84%;
+  --secondary-border: hsl(215 14% 34%);
+  --muted: 217 30% 14%;
+  --muted-foreground: 220 9% 46%;
+  --muted-border: hsl(215 14% 34%);
+  --warm: 158 64% 52%;
+  --warm-foreground: 222 47% 11%;
+  --accent: 217 19% 27%;
+  --accent-foreground: 216 12% 84%;
+  --accent-border: hsl(215 14% 34%);
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: hsl(0 72% 51%);
+  --input: 215 14% 34%;
+  --ring: 158 64% 52%;
+  --primary-text: 158 64% 52%;
 }
 
 @layer base {
@@ -152,7 +169,7 @@ html {
 
   /* Flat light grey chip with dark text. */
   .metal-silver {
-    background-color: hsl(220 14% 94%);
+    background-color: hsl(var(--muted));
     background-image: none;
     color: hsl(var(--foreground));
     box-shadow: none;
@@ -160,7 +177,7 @@ html {
 
   /* Solid accent text. */
   .chrome-text {
-    color: hsl(var(--primary));
+    color: hsl(var(--primary-text));
     background-image: none;
   }
 
@@ -179,7 +196,7 @@ html {
 
   /* Soft blue-tinted panel. */
   .metal-emerald-panel {
-    background-color: hsl(223 60% 97%);
+    background-color: hsl(var(--secondary));
     background-image: none;
   }
 

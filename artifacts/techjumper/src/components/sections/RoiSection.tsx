@@ -58,7 +58,7 @@ export function RoiSection() {
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 sm:gap-6">
         <div className="flex flex-col items-start gap-3 sm:gap-4">
-          <Badge variant="secondary" className="h-7 px-3 text-primary">
+          <Badge variant="secondary" className="h-7 px-3 text-primary-text">
             Calculate your ROI
           </Badge>
           <h2 className="max-w-xl text-[1.5rem] font-semibold leading-tight tracking-tight text-balance text-foreground sm:text-4xl sm:leading-10">
@@ -213,7 +213,7 @@ export function RoiSection() {
         </div>
 
         <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-6">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:h-12 sm:w-12">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-text sm:h-12 sm:w-12">
             <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
           </div>
           <p className="text-[0.9375rem] leading-relaxed text-foreground sm:text-base">

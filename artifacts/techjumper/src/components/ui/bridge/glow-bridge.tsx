@@ -146,7 +146,7 @@ function GetStartedButton({
       onClick={onClick}
       data-testid={testId}
       className={cn(
-        "group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F7F5]",
+        "group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#F0F8FF]",
         className
       )}
     >
@@ -164,7 +164,7 @@ function PillRow({ item, compact = false, className }: { item: IconItem; compact
   return (
     <div
       className={cn(
-        "flex items-center rounded-full border border-[#E3E1DB] bg-white text-[#3B404B]",
+        "flex items-center rounded-full border border-[#E5E7EB] bg-white text-[#3B404B]",
         compact
           ? "gap-0.5 px-0.5 py-1 text-[11px] leading-none tracking-[-0.04em]"
           : "gap-2 px-3 py-2 text-[13px] leading-none",
@@ -172,7 +172,7 @@ function PillRow({ item, compact = false, className }: { item: IconItem; compact
       )}
     >
       <Icon
-        className={cn("shrink-0 text-primary", compact ? "size-3" : "size-3.5")}
+        className={cn("shrink-0 text-primary-text", compact ? "size-3" : "size-3.5")}
         strokeWidth={2}
         aria-hidden="true"
       />
@@ -194,7 +194,7 @@ function DesktopCard({
 }) {
   return (
     <div
-      className="absolute z-20 -translate-y-1/2 rounded-2xl border border-[#E3E1DB] bg-white p-3 shadow-[0_1px_2px_rgba(22,24,29,0.05)]"
+      className="absolute z-20 -translate-y-1/2 rounded-2xl border border-[#E5E7EB] bg-white p-3 shadow-[0_1px_2px_rgba(22,24,29,0.05)]"
       style={{
         top: "55.73%",
         width: "21.2%",
@@ -204,15 +204,15 @@ function DesktopCard({
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-1/2 h-[3px] w-[10px] -translate-y-1/2 bg-[#BCD0F7]",
+          "absolute top-1/2 h-[3px] w-[10px] -translate-y-1/2 bg-[#BBF7D0]",
           side === "left" ? "left-full" : "right-full"
         )}
       />
-      <p className="px-1 font-serif text-sm font-semibold leading-tight text-[#22262E]">
+      <p className="px-1 font-serif text-sm font-semibold leading-tight text-[#374151]">
         {title}
       </p>
       {subline ? (
-        <p className="px-1 pt-0.5 text-[11px] leading-tight text-[#757B86]">
+        <p className="px-1 pt-0.5 text-[11px] leading-tight text-[#6B7280]">
           {subline}
         </p>
       ) : null}
@@ -254,7 +254,7 @@ function AgentBadge({
     >
       <span
         className={cn(
-          "grid size-12 shrink-0 place-items-center rounded-2xl border-2 border-primary/40 bg-white text-primary",
+          "grid size-12 shrink-0 place-items-center rounded-2xl border-2 border-primary/40 bg-white text-primary-text",
           tileClassName
         )}
       >
@@ -301,7 +301,7 @@ function DesktopScene({
   bulbPoints: Array<{ x: number; y: number }>;
 }) {
   return (
-    <div className="relative mx-auto aspect-[1000/384] w-full max-w-[1000px] overflow-hidden rounded-[28px] border border-[#E3E1DB] bg-[#F7F7F5]">
+    <div className="relative mx-auto aspect-[1000/384] w-full max-w-[1000px] overflow-hidden rounded-[28px] border border-[#E5E7EB] bg-[#F0F8FF]">
       {/* Faint perspective floor grid, fading upward into the scene. */}
       <div
         aria-hidden="true"
@@ -319,7 +319,7 @@ function DesktopScene({
             transform: "perspective(520px) rotateX(64deg)",
             transformOrigin: "bottom center",
             backgroundImage:
-              "linear-gradient(to right, #E3E1DB 1px, transparent 1px), linear-gradient(to bottom, #E3E1DB 1px, transparent 1px)",
+              "linear-gradient(to right, #E5E7EB 1px, transparent 1px), linear-gradient(to bottom, #E5E7EB 1px, transparent 1px)",
             backgroundSize: "46px 38px",
             opacity: 0.65,
           }}
@@ -333,19 +333,19 @@ function DesktopScene({
         viewBox={`0 0 ${ROUTE_VIEW_BOX.width} ${ROUTE_VIEW_BOX.height}`}
         className="pointer-events-none absolute inset-0 z-0 size-full"
       >
-        <rect x={326} y={164} width={12} height={170} fill="#DCE5FA" />
-        <rect x={662} y={164} width={12} height={170} fill="#DCE5FA" />
+        <rect x={326} y={164} width={12} height={170} fill="#BBF7D0" />
+        <rect x={662} y={164} width={12} height={170} fill="#BBF7D0" />
         <path
           d={ROUTE_PATH}
           fill="none"
-          stroke="#DCE5FA"
+          stroke="#BBF7D0"
           strokeWidth={30}
           strokeLinecap="round"
         />
         <path
           d={ROUTE_PATH}
           fill="none"
-          stroke="#DCE5FA"
+          stroke="#BBF7D0"
           strokeWidth={2}
           strokeLinecap="round"
           opacity={0.9}
@@ -362,7 +362,7 @@ function DesktopScene({
         <path
           d={ROUTE_PATH}
           fill="none"
-          stroke="#BCD0F7"
+          stroke="#BBF7D0"
           strokeWidth={5}
           strokeLinecap="round"
         />
@@ -376,10 +376,10 @@ function DesktopScene({
         bulbs={BULB_FRACTIONS}
         strokeWidth={5}
         baseOpacity={0.9}
-        baseColor="#BCD0F7"
-        lightColor="#1E4FD6"
-        glowColor="#1E4FD6"
-        bulbColor="#1E4FD6"
+        baseColor="#BBF7D0"
+        lightColor="#22c55e"
+        glowColor="#22c55e"
+        bulbColor="#22c55e"
         speed={0.14}
         runners={2}
         tailLength={160}
@@ -448,11 +448,11 @@ function MobileCard({
   return (
     <div className={cn("flex", side === "right" ? "justify-end" : "justify-start")}>
       <div
-        className="rounded-2xl border border-[#E3E1DB] bg-white p-3 shadow-[0_1px_2px_rgba(22,24,29,0.05)] md:p-4"
+        className="rounded-2xl border border-[#E5E7EB] bg-white p-3 shadow-[0_1px_2px_rgba(22,24,29,0.05)] md:p-4"
         style={{ width: CARD_WIDTH }}
       >
-        <p className="font-serif text-sm font-semibold text-[#22262E] md:text-base">{title}</p>
-        {subline ? <p className="mt-0.5 text-xs leading-4 text-[#757B86]">{subline}</p> : null}
+        <p className="font-serif text-sm font-semibold text-[#374151] md:text-base">{title}</p>
+        {subline ? <p className="mt-0.5 text-xs leading-4 text-[#6B7280]">{subline}</p> : null}
         <div className={cn("mt-2 grid gap-1.5", items.length === 4 ? "grid-cols-2" : "grid-cols-1")}>
           {items.map((item) => (
             <PillRow key={item.label} item={item} className="gap-1.5 px-2.5 py-1.5 text-xs md:px-3 md:py-2 md:text-[13px]" />
@@ -490,9 +490,9 @@ function MobileScene({
           viewBox={MOBILE_VIEWBOX_ATTR}
           className="pointer-events-none absolute inset-0 z-0 size-full"
         >
-          <rect x={326} y={164} width={12} height={170} fill="#DCE5FA" />
-          <rect x={662} y={164} width={12} height={170} fill="#DCE5FA" />
-          <path d={ROUTE_PATH} fill="none" stroke="#DCE5FA" strokeWidth={30} strokeLinecap="round" />
+          <rect x={326} y={164} width={12} height={170} fill="#BBF7D0" />
+          <rect x={662} y={164} width={12} height={170} fill="#BBF7D0" />
+          <path d={ROUTE_PATH} fill="none" stroke="#BBF7D0" strokeWidth={30} strokeLinecap="round" />
         </svg>
 
         {/* Static route line, also visible when WebGL is unavailable */}
@@ -502,18 +502,18 @@ function MobileScene({
           viewBox={MOBILE_VIEWBOX_ATTR}
           className="pointer-events-none absolute inset-0 z-[5] size-full"
         >
-          <path d={ROUTE_PATH} fill="none" stroke="#BCD0F7" strokeWidth={5} strokeLinecap="round" />
+          <path d={ROUTE_PATH} fill="none" stroke="#BBF7D0" strokeWidth={5} strokeLinecap="round" />
         </svg>
 
         {/* Feed lines: budget card down into the left end, right end down into the revenue card */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 z-0 w-[2px] -translate-x-1/2 rounded-full bg-[#BCD0F7]"
+          className="pointer-events-none absolute top-0 z-0 w-[2px] -translate-x-1/2 rounded-full bg-[#BBF7D0]"
           style={{ left: ARCH_START_X, height: "55.73%" }}
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 z-0 w-[2px] -translate-x-1/2 rounded-full bg-[#BCD0F7]"
+          className="pointer-events-none absolute bottom-0 z-0 w-[2px] -translate-x-1/2 rounded-full bg-[#BBF7D0]"
           style={{ left: ARCH_END_X, top: "55.73%" }}
         />
 
@@ -525,10 +525,10 @@ function MobileScene({
           bulbs={BULB_FRACTIONS}
           strokeWidth={5}
           baseOpacity={0.9}
-          baseColor="#BCD0F7"
-          lightColor="#1E4FD6"
-          glowColor="#1E4FD6"
-          bulbColor="#1E4FD6"
+          baseColor="#BBF7D0"
+          lightColor="#22c55e"
+          glowColor="#22c55e"
+          bulbColor="#22c55e"
           speed={0.14}
           runners={2}
           tailLength={160}

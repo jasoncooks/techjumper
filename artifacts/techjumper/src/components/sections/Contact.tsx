@@ -35,7 +35,7 @@ export function Contact() {
     >
       <div className="relative mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <Reveal>
-          <span className="text-xs font-medium uppercase tracking-[0.18em] text-primary">
+          <span className="text-xs font-medium uppercase tracking-[0.18em] text-primary-text">
             Ready when you are
           </span>
           <h2
@@ -57,7 +57,7 @@ export function Contact() {
                   key={promise.text}
                   className="flex items-start gap-2.5 text-sm text-muted-foreground"
                 >
-                  <Icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <Icon className="mt-0.5 size-4 shrink-0 text-primary-text" aria-hidden="true" />
                   <span>{promise.text}</span>
                 </li>
               );
@@ -69,7 +69,7 @@ export function Contact() {
             <a
               href="mailto:partners@techjumper.com?subject=Discovery%20Call"
               data-testid="link-contact-email"
-              className="font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="font-medium text-foreground underline underline-offset-4 hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               partners@techjumper.com
             </a>{' '}
@@ -85,7 +85,7 @@ export function Contact() {
                 aria-live="polite"
                 className="flex flex-col items-start gap-3 py-2"
               >
-                <span className="grid size-11 place-items-center rounded-full bg-primary/15 text-primary">
+                <span className="grid size-11 place-items-center rounded-full bg-primary/15 text-primary-text">
                   <CheckCircle2 className="size-5" aria-hidden="true" />
                 </span>
                 <p className="text-sm leading-relaxed text-foreground">
@@ -95,7 +95,7 @@ export function Contact() {
                 </p>
                 <a
                   href="#choose-outcome"
-                  className="inline-flex items-center gap-1.5 rounded-md text-xs font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="inline-flex items-center gap-1.5 rounded-md text-xs font-medium text-primary-text underline underline-offset-4 hover:text-primary-text/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   Or choose your outcomes first
                   <ArrowRight className="size-3.5" aria-hidden="true" />

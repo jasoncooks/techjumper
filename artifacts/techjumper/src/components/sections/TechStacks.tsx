@@ -56,7 +56,7 @@ export function TechStacks() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <Badge
             variant="outline"
-            className="rounded-full bg-card px-3.5 py-1 text-xs font-medium text-primary"
+            className="rounded-full bg-card px-3.5 py-1 text-xs font-medium text-primary-text"
           >
             Built to fit your tools
           </Badge>
@@ -75,7 +75,7 @@ export function TechStacks() {
         <div className="relative mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 z-10 hidden size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-border bg-background text-primary shadow-sm lg:grid"
+            className="pointer-events-none absolute top-1/2 left-1/2 z-10 hidden size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-border bg-background text-primary-text shadow-sm lg:grid"
           >
             <Link2 className="size-4" />
           </div>
@@ -103,7 +103,7 @@ export function TechStacks() {
                   </div>
                   <span
                     data-testid="text-our-stack-count"
-                    className="rounded-full bg-primary/10 px-3.5 py-1.5 font-serif text-sm font-bold text-primary"
+                    className="rounded-full bg-primary/10 px-3.5 py-1.5 font-serif text-sm font-bold text-primary-text"
                   >
                     700+ tools
                   </span>
@@ -124,7 +124,7 @@ export function TechStacks() {
                       {tool}
                     </span>
                   ))}
-                  <span className="rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
+                  <span className="rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary-text">
                     700+ in total
                   </span>
                 </div>

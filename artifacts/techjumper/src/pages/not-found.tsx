@@ -13,7 +13,7 @@ export default function NotFound() {
         transition={{ duration: 0.8 }}
         className="text-center relative z-10"
       >
-        <div className="font-mono text-sm tracking-widest text-primary uppercase mb-6">Error 404</div>
+        <div className="font-mono text-sm tracking-widest text-primary-text uppercase mb-6">Error 404</div>
         <h1 className="text-[5rem] md:text-[8rem] font-serif leading-none tracking-tighter mb-8">
           Not Found
         </h1>

@@ -55,7 +55,7 @@ function SmsMark() {
  * Node shells
  * -------------------------------------------------------------------------- */
 
-const TRACK_BLUE = '#D9E2F5';
+const TRACK_BLUE = '#BBF7D0';
 
 const circleSizes = {
   sm: 'h-10 w-10',
@@ -155,7 +155,7 @@ function OutcomeNode({ nodeRef, icon: Icon, label, size = 'md', circleRef }: Out
       circleRef={circleRef}
       label={label}
       size={size}
-      circleClassName="border border-[#1E4FD6]/15 bg-[#EDF3FF] text-[#1E4FD6]"
+      circleClassName="border border-[#22c55e]/15 bg-[#D1FAE5] text-[#15803d]"
     >
       <Icon className={iconSizes[size]} strokeWidth={1.8} aria-hidden />
     </NodeShell>
@@ -169,7 +169,7 @@ function HubNode({ nodeRef, circleRef }: { nodeRef: RefObject<HTMLDivElement | n
       circleRef={circleRef}
       label="TechJumper"
       size="lg"
-      circleClassName="bg-[#1E4FD6] ring-4 ring-[#1E4FD6]/10"
+      circleClassName="bg-[#22c55e] ring-4 ring-[#22c55e]/10"
       labelClassName="font-semibold text-foreground"
     >
       <span className="block h-3.5 w-3.5 rounded-[2px] bg-white" aria-hidden="true" />

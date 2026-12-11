@@ -31,7 +31,7 @@ export default function CompanyHome() {
   };
 
   return (
-    <div className="theme-green relative min-h-screen bg-background selection:bg-primary/20 selection:text-primary">
+    <div className="relative min-h-screen bg-background selection:bg-primary/20 selection:text-primary">
       <SiteNav />
       <main id="main-content">
         <HomeHero />
@@ -82,7 +82,7 @@ export default function CompanyHome() {
 
       <footer className="border-t border-border px-5 py-10 text-xs leading-5 sm:px-6 sm:py-8 sm:leading-4">
         <div className="mx-auto w-full max-w-6xl text-muted-foreground">
-          TechJumper
+          <img src="/techjumper-wordmark-dark.png" alt="TechJumper" className="h-6 w-auto" />
         </div>
       </footer>
     </div>

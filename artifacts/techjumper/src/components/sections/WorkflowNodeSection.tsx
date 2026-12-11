@@ -32,7 +32,7 @@ function usePrefersReducedMotion(): boolean {
    ========================================================================== */
 
 function VerticalConnector({ state, animate }: { state: NodeStatus; animate: boolean }) {
-  const color = state === 'error' ? '#DC2626' : state === 'idle' ? '#A8AEBB' : '#1E4FD6';
+  const color = state === 'error' ? '#DC2626' : state === 'idle' ? '#6B7280' : '#22c55e';
 
   return (
     <svg
