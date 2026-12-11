@@ -1,4 +1,5 @@
 @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&f[]=satoshi@900,700,500,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -241,6 +242,74 @@ html {
 /* Hold the beam still when the visitor asks for less motion. */
 @media (prefers-reduced-motion: reduce) {
   .motion-safe-only {
+    animation: none !important;
+  }
+}
+
+/* Hirael-style home page motion. Scoped with the hirael- prefix. */
+@keyframes hirael-drift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(1%, 1%, 0) rotate(3deg) scale(1.08);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(6deg) scale(1.12);
+  }
+  75% {
+    transform: translate3d(-1%, -1%, 0) rotate(3deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes hirael-rise {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hirael-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hirael-drift {
+  animation: hirael-drift 34s ease-in-out infinite;
+}
+
+.hirael-drift-card {
+  animation-duration: 26s;
+}
+
+.hirael-enter-rise {
+  animation: hirael-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+.hirael-enter-fade {
+  animation: hirael-fade-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+}
+
+.hirael-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hirael-drift,
+  .hirael-drift-card,
+  .hirael-enter-rise,
+  .hirael-enter-fade {
     animation: none !important;
   }
 }
