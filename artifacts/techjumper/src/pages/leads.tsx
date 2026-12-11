@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 
 import { SiteNav } from '@/components/layout/SiteNav';
+import { CatererHowItWorks } from '@/components/sections/CatererHowItWorks';
+import { CatererLeadsHero } from '@/components/sections/CatererLeadsHero';
 import { ComparisonSection } from '@/components/sections/ComparisonSection';
 import { GetStarted } from '@/components/sections/GetStarted';
 import { LeadCoverageSection } from '@/components/sections/LeadCoverageSection';
@@ -10,13 +12,15 @@ import { TechJumperHero } from '@/components/sections/TechJumperHero';
 
 export default function Leads() {
   useEffect(() => {
-    document.title = 'TechJumper | Leads';
+    document.title = 'TechJumper | Leads for Caterers';
   }, []);
 
   return (
     <div className="relative min-h-screen bg-background selection:bg-primary/20 selection:text-primary">
       <SiteNav />
       <main id="main-content">
+        <CatererLeadsHero />
+        <CatererHowItWorks />
         <TechJumperHero />
         <ComparisonSection />
         <LeadCoverageSection />
