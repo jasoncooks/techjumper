@@ -313,3 +313,67 @@ html {
     animation: none !important;
   }
 }
+
+/* Continuous tool marquee: one duplicated track that loops and pauses on hover. */
+@keyframes hirael-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hirael-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.hirael-marquee-track {
+  animation: hirael-marquee-left 42s linear infinite;
+  will-change: transform;
+}
+
+.hirael-marquee-track-reverse {
+  animation-name: hirael-marquee-right;
+  animation-duration: 48s;
+}
+
+.hirael-marquee:hover .hirael-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Status dots in the Leads showcase light up one after another. */
+@keyframes hirael-status {
+  0%,
+  8% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  18%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+}
+
+.hirael-status-dot {
+  opacity: 0.25;
+  animation: hirael-status 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hirael-marquee-track,
+  .hirael-marquee-track-reverse,
+  .hirael-status-dot {
+    animation: none !important;
+    transform: none;
+  }
+  .hirael-status-dot {
+    opacity: 1;
+  }
+}

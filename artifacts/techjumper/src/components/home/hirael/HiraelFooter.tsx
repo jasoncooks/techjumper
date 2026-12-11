@@ -50,8 +50,18 @@ export function HiraelFooter() {
                 </a>
               </li>
               <li>
-                <a href="#products" className="text-sm text-foreground/70 transition-colors hover:text-foreground">
-                  Products
+                <a href="#how-it-works" className="text-sm text-foreground/70 transition-colors hover:text-foreground">
+                  How it works
+                </a>
+              </li>
+              <li>
+                <a href="#compare" className="text-sm text-foreground/70 transition-colors hover:text-foreground">
+                  Compare
+                </a>
+              </li>
+              <li>
+                <a href="#roi" className="text-sm text-foreground/70 transition-colors hover:text-foreground">
+                  ROI
                 </a>
               </li>
             </ul>
@@ -60,6 +70,21 @@ export function HiraelFooter() {
           <div className="flex flex-col gap-3">
             <h3 className="text-[10px] font-medium tracking-[0.2em] text-[#9ca3af] uppercase">Products</h3>
             <ul className="flex flex-col gap-2.5">
+              <li>
+                <a href="#products" className="text-sm text-foreground/70 transition-colors hover:text-foreground">
+                  Products
+                </a>
+              </li>
+              <li>
+                <a href="#tools" className="text-sm text-foreground/70 transition-colors hover:text-foreground">
+                  Tools
+                </a>
+              </li>
+              <li>
+                <a href="#pricing" className="text-sm text-foreground/70 transition-colors hover:text-foreground">
+                  Pricing
+                </a>
+              </li>
               <li>
                 <Link href="/leads" className="text-sm text-foreground/70 transition-colors hover:text-foreground">
                   Leads

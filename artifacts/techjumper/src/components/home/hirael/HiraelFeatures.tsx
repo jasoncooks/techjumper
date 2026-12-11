@@ -1,7 +1,6 @@
-import { ArrowRight, Check, Cpu, Layers, Users, type LucideIcon } from 'lucide-react';
-import { Link } from 'wouter';
+import { Check, Cpu, Layers, type LucideIcon } from 'lucide-react';
 
-import { CinematicBackground, FeatureCard, NoiseOverlay, WordsPullUp } from './primitives';
+import { FeatureCard, NoiseOverlay, WordsPullUp } from './primitives';
 
 interface InfoCard {
   index: number;
@@ -13,7 +12,7 @@ interface InfoCard {
 
 const INFO_CARDS: InfoCard[] = [
   {
-    index: 1,
+    index: 0,
     number: '01',
     title: 'Inference and data, put to work.',
     Icon: Cpu,
@@ -24,7 +23,7 @@ const INFO_CARDS: InfoCard[] = [
     ],
   },
   {
-    index: 2,
+    index: 1,
     number: '02',
     title: 'Make the most of the systems you already have.',
     Icon: Layers,
@@ -53,41 +52,7 @@ export function HiraelFeatures() {
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-1 lg:h-[480px]">
-          <FeatureCard
-            index={0}
-            id="products"
-            className="min-h-[360px] scroll-mt-24 lg:h-full lg:min-h-0"
-          >
-            <CinematicBackground variant="card" />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent"
-            />
-
-            <span className="absolute left-5 top-5 text-[10px] font-medium tracking-[0.24em] text-white/70 uppercase">
-              Products
-            </span>
-
-            <div className="absolute inset-x-0 bottom-0 p-5">
-              <Users className="size-5 text-primary" aria-hidden="true" />
-              <h3 className="mt-3 text-lg font-medium text-white">Leads</h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#9ca3af] sm:text-sm">
-                Every lead gets sorted, worked, and covered.
-              </p>
-              <Link
-                href="/leads"
-                className="group mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-white sm:text-sm"
-              >
-                Learn more
-                <ArrowRight
-                  className="size-3.5 -rotate-45 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
-          </FeatureCard>
-
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-1 lg:h-[480px]">
           {INFO_CARDS.map((card) => (
             <FeatureCard
               key={card.number}

@@ -12,6 +12,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Inference', href: '#inference' },
   { label: 'Thesis', href: '#thesis' },
   { label: 'Products', href: '#products' },
+  { label: 'Pricing', href: '#pricing' },
 ];
 
 export function HiraelHero() {
